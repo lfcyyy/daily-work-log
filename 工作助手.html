@@ -1,0 +1,3038 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkRecord · Record your beautiful life</title>
+<style>
+/* ═══════════════════════════════════════════
+   Design Token System — Premium Glass Morphism
+   ═══════════════════════════════════════════ */
+:root {
+  --pri-50:  #ecfdf5;
+  --pri-100: #d1fae5;
+  --pri-200: #a7f3d0;
+  --pri-300: #6ee7b7;
+  --pri-400: #34d399;
+  --pri-500: #10b981;
+  --pri-600: #059669;
+  --pri-700: #047857;
+  --pri-800: #065f46;
+  --pri-900: #064e3b;
+  --pri-950: #022c22;
+
+  --accent: #3b82f6;
+  --accent-light: #60a5fa;
+  --accent-dark: #2563eb;
+
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error:   #ef4444;
+  --color-info:    #3b82f6;
+
+  --surface-0:  #ffffff;
+  --surface-50: #fafdf9;
+  --surface-100:#f0fdf4;
+  --surface-200:#e6f9f0;
+
+  --text-primary:   #064e3b;
+  --text-secondary: #047857;
+  --text-tertiary:  #6ee7b7;
+  --text-inverse:   #ffffff;
+
+  --border-light: #d1f5df;
+  --border-base:  #a7f3d0;
+  --border-strong:#6ee7b7;
+
+  --font-sans: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+  
+  --text-xs:   0.75rem;
+  --text-sm:   0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md:   1.0625rem;
+  --text-lg:   1.25rem;
+  --text-xl:   1.5rem;
+  --text-2xl:  1.875rem;
+  
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 0.75rem;
+  --space-lg: 1rem;
+  --space-xl: 1.5rem;
+  --space-2xl:2rem;
+  --space-3xl:2.5rem;
+  --space-4xl:3rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl:1.75rem;
+
+  --shadow-xs: 0 1px 2px rgba(6,78,59,.04);
+  --shadow-sm: 0 1px 3px rgba(6,78,59,.06), 0 1px 2px rgba(6,78,59,.04);
+  --shadow-md: 0 4px 6px rgba(6,78,59,.05), 0 2px 4px rgba(6,78,59,.04);
+  --shadow-lg: 0 10px 15px rgba(6,78,59,.06), 0 4px 6px rgba(6,78,59,.04);
+  --shadow-xl: 0 20px 40px rgba(6,78,59,.08), 0 8px 16px rgba(6,78,59,.04);
+  --shadow-glow: 0 0 0 3px rgba(16,185,129,.15);
+  --shadow-btn:  0 2px 8px rgba(16,185,129,.25);
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:    cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-instant: 100ms;
+  --dur-fast:    200ms;
+  --dur-normal:   350ms;
+  --dur-slow:    500ms;
+  --dur-hero:    700ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pri-50:  #022c22;
+    --pri-100: #064e3b;
+    --pri-200: #065f46;
+    --pri-300: #047857;
+    --pri-400: #059669;
+    --pri-500: #10b981;
+    --pri-600: #34d399;
+    --pri-700: #6ee7b7;
+    --pri-800: #a7f3d0;
+    --pri-900: #d1fae5;
+    --pri-950: #ecfdf5;
+
+    --surface-0:  #0f172a;
+    --surface-50: #1e293b;
+    --surface-100:#334155;
+    --surface-200:#475569;
+
+    --text-primary:   #f0fdf4;
+    --text-secondary: #d1fae5;
+    --text-tertiary:  #6ee7b7;
+
+    --border-light: #1e293b;
+    --border-base:  #334155;
+    --border-strong:#475569;
+  }
+}
+
+* , *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--surface-50) 0%, var(--pri-50) 50%, var(--surface-50) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════════
+   Loading Screen
+   ═══════════════════════════════════════════ */
+.loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--surface-50) 0%, var(--pri-50) 100%);
+  z-index: 9999;
+  gap: var(--space-xl);
+}
+
+.loading.hidden {
+  display: none !important;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--border-light);
+  border-top-color: var(--pri-500);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading p {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════
+   App Container
+   ═══════════════════════════════════════════ */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out-expo);
+}
+
+.app-container.visible {
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════
+   Header
+   ═══════════════════════════════════════════ */
+.app-header {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-xl) var(--space-2xl);
+  margin-bottom: var(--space-2xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-lg);
+  position: sticky;
+  top: var(--space-lg);
+  z-index: 100;
+}
+
+@media (prefers-color-scheme: dark) {
+  .app-header {
+    background: rgba(15,23,42,0.7);
+  }
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.app-logo {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  background: linear-gradient(135deg, #D62F8B, #86A8E7, #5FFBF1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.app-subtitle {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+  font-style: italic;
+  letter-spacing: 0.03em;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.user-info {
+  display: none;
+}
+
+/* ═══════════════════════════════════════════
+   User Center Dropdown
+   ═══════════════════════════════════════════ */
+.user-center {
+  position: relative;
+  z-index: 100;
+}
+
+.user-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out-quart);
+  border: 1.5px solid transparent;
+  background: var(--surface-50);
+  user-select: none;
+}
+.user-trigger:hover {
+  border-color: var(--border-base);
+  background: var(--surface-0);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.uc-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D62F8B, #86A8E7);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+.uc-nickname {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.uc-arrow {
+  font-size: 0.6rem;
+  color: var(--text-tertiary);
+  transition: transform var(--dur-fast) var(--ease-out-quart);
+}
+.user-center.open .uc-arrow { transform: rotate(180deg); }
+
+/* Dropdown panel */
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 260px;
+  background: var(--surface-0);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.05);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all var(--dur-fast) var(--ease-out-quart);
+  overflow: hidden;
+}
+.user-center.open .user-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.ud-header {
+  padding: 18px 20px 14px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-light);
+}
+.ud-avatar {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D62F8B, #86A8E7);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.ud-nickname {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex; align-items: center; justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.ud-nickname:hover { color: var(--accent); }
+.ud-nickname .edit-icon { font-size: 0.7rem; opacity: 0.4; }
+.ud-nickname:hover .edit-icon { opacity: 1; }
+.ud-nickname-input {
+  border: 1.5px solid var(--border-base);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: var(--text-base);
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--surface-0);
+  outline: none;
+  width: 140px;
+  font-family: var(--font-sans);
+}
+.ud-nickname-input:focus { border-color: var(--accent); }
+.ud-email {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+.ud-avatar-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  padding: 6px 12px;
+}
+.ud-avatar-option {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all var(--dur-fast) var(--ease-out-quart);
+  background: var(--surface-100);
+}
+.ud-avatar-option:hover {
+  border-color: var(--accent);
+  background: var(--surface-0);
+  transform: scale(1.15);
+}
+.ud-avatar-option.selected {
+  border-color: var(--accent);
+  background: rgba(59,130,246,0.08);
+}
+
+.ud-menu { padding: 4px 8px 8px; border-top: 1px solid var(--border-light); }
+.ud-menu-item {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  transition: background var(--dur-fast) var(--ease-out-quart);
+}
+.ud-menu-item:hover { background: var(--surface-100); }
+.ud-menu-item.danger { color: var(--color-error); }
+.ud-menu-item.danger:hover { background: rgba(239,68,68,0.06); }
+
+/* Avatar picker body (hidden by default) */
+.ud-body { display: none; padding: 8px; }
+.ud-body.visible { display: block; }
+.ud-confirm-row {
+  display: flex; gap: 8px; justify-content: center;
+  padding: 10px 12px 4px;
+}
+.ud-confirm-btn {
+  padding: 6px 18px; border-radius: 8px; font-size: var(--text-sm);
+  font-weight: 600; cursor: pointer; border: none; font-family: var(--font-sans);
+  transition: all var(--dur-fast) var(--ease-out-quart);
+}
+.ud-confirm-btn.confirm {
+  background: linear-gradient(135deg, #86A8E7, #5FFBF1);
+  color: #fff;
+}
+.ud-confirm-btn.confirm:hover { filter: brightness(1.08); }
+.ud-confirm-btn.cancel {
+  background: var(--surface-200); color: var(--text-secondary);
+}
+.ud-confirm-btn.cancel:hover { background: var(--surface-100); }
+
+/* ═══════════════════════════════════════════
+   Modal Overlay
+   ═══════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999;
+  opacity: 0; visibility: hidden;
+  transition: all var(--dur-fast) var(--ease-out-quart);
+}
+.modal-overlay.visible { opacity: 1; visibility: visible; }
+
+.modal-content {
+  background: var(--surface-0);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  min-width: 340px; max-width: 400px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.18), 0 4px 16px rgba(0,0,0,0.06);
+  transform: translateY(12px);
+  transition: transform var(--dur-fast) var(--ease-out-quart);
+}
+.modal-overlay.visible .modal-content { transform: translateY(0); }
+
+.modal-title {
+  font-size: var(--text-lg); font-weight: 800;
+  margin-bottom: 20px; color: var(--text-primary);
+}
+.modal-field { margin-bottom: 16px; }
+.modal-label {
+  font-size: var(--text-sm); font-weight: 600;
+  color: var(--text-secondary); margin-bottom: 6px;
+}
+.modal-value {
+  font-size: var(--text-base); color: var(--text-primary);
+  padding: 8px 0; font-weight: 500;
+}
+.modal-input {
+  width: 100%; padding: 10px 14px;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  outline: none; color: var(--text-primary);
+  background: var(--surface-0);
+  font-family: var(--font-sans);
+  box-sizing: border-box;
+}
+.modal-input:focus { border-color: var(--accent); }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+.modal-btn {
+  padding: 9px 22px; border-radius: var(--radius-md);
+  font-size: var(--text-sm); font-weight: 600;
+  cursor: pointer; border: none;
+  font-family: var(--font-sans);
+  transition: all var(--dur-fast) var(--ease-out-quart);
+}
+.modal-btn.primary {
+  background: linear-gradient(135deg, #86A8E7, #5FFBF1);
+  color: #fff;
+}
+.modal-btn.primary:hover { filter: brightness(1.08); }
+.modal-btn.ghost {
+  background: var(--surface-200); color: var(--text-secondary);
+}
+.modal-btn.ghost:hover { background: var(--surface-100); }
+
+/* ═══════════════════════════════════════════
+   Tabs Navigation
+   ═══════════════════════════════════════════ */
+.tabs-nav {
+  display: flex;
+  gap: 4px;
+  background: var(--surface-0);
+  padding: 4px;
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--space-2xl);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+}
+
+.tab-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--radius-lg);
+  padding: 12px 24px;
+  font-size: var(--text-base);
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out-quart);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.tab-btn:hover {
+  background: var(--surface-100);
+  color: var(--text-primary);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--pri-500) 0%, var(--pri-600) 100%);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-btn);
+}
+
+/* ═══════════════════════════════════════════
+   Tab Content
+   ═══════════════════════════════════════════ */
+.tab-content {
+  display: none;
+  animation: fadeIn var(--dur-normal) var(--ease-out-quart);
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   Glass Card
+   ═══════════════════════════════════════════ */
+.glass-card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--space-xl);
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass-card {
+    background: rgba(15,23,42,0.7);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   Form Elements
+   ═══════════════════════════════════════════ */
+.form-group {
+  margin-bottom: var(--space-lg);
+}
+
+.form-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.form-select,
+.form-input,
+.form-textarea {
+  width: 100%;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  font-size: var(--text-base);
+  font-family: var(--font-sans);
+  outline: none;
+  color: var(--text-primary);
+  background: var(--surface-50);
+  transition: border-color var(--dur-fast) var(--ease-out-quart),
+              box-shadow var(--dur-fast) var(--ease-out-quart);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-select:focus,
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--pri-400);
+  box-shadow: var(--shadow-glow);
+  background: var(--surface-0);
+}
+
+/* ═══════════════════════════════════════════
+   Buttons
+   ═══════════════════════════════════════════ */
+.btn-primary {
+  background: linear-gradient(135deg, var(--pri-500) 0%, var(--pri-600) 100%);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 10px 20px;
+  font-size: var(--text-base);
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: transform var(--dur-fast) var(--ease-out-quart),
+              box-shadow var(--dur-fast) var(--ease-out-quart);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(16,185,129,.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1.5px solid var(--border-base);
+  color: var(--text-secondary);
+  border-radius: var(--radius-lg);
+  padding: 10px 20px;
+  font-size: var(--text-base);
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out-quart);
+}
+
+.btn-secondary:hover {
+  border-color: var(--pri-400);
+  color: var(--pri-600);
+  background: var(--surface-100);
+}
+
+/* ═══════════════════════════════════════════
+   Auth Container
+   ═══════════════════════════════════════════ */
+.auth-container {
+  max-width: 440px;
+  margin: 60px auto;
+  padding: var(--space-4xl);
+}
+
+.auth-card {
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-4xl);
+  box-shadow: var(--shadow-xl);
+}
+
+@media (prefers-color-scheme: dark) {
+  .auth-card {
+    background: rgba(15,23,42,0.8);
+  }
+}
+
+.auth-title {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+  background: linear-gradient(135deg, var(--pri-600) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.auth-toggle {
+  text-align: center;
+  margin-top: var(--space-xl);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.auth-toggle a {
+  color: var(--pri-600);
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-toggle a:hover {
+  text-decoration: underline;
+}
+
+/* ═══════════════════════════════════════════
+   Toast Notification
+   ═══════════════════════════════════════════ */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 16px 24px;
+  border-radius: var(--radius-lg);
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  z-index: 10000;
+  animation: slideIn var(--dur-normal) var(--ease-out-quart);
+  box-shadow: var(--shadow-xl);
+  max-width: 400px;
+}
+
+.toast.success {
+  background: linear-gradient(135deg, var(--pri-500) 0%, var(--pri-600) 100%);
+}
+
+.toast.error {
+  background: linear-gradient(135deg, var(--color-error) 0%, #dc2626 100%);
+}
+
+.toast.info {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+}
+
+@keyframes slideIn {
+  from { transform: translateX(400px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════
+   Statistics Cards
+   ═══════════════════════════════════════════ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+.stat-card {
+  background: linear-gradient(135deg, var(--pri-50) 0%, var(--surface-50) 100%);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  text-align: center;
+  transition: transform var(--dur-fast) var(--ease-out-quart);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-card .stat-value {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--pri-600);
+  margin-bottom: var(--space-xs);
+}
+
+.stat-card .stat-label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════
+   Table Styles
+   ═══════════════════════════════════════════ */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-lg);
+}
+
+.data-table th {
+  background: var(--surface-100);
+  padding: 12px 16px;
+  text-align: left;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--border-base);
+}
+
+.data-table td {
+  padding: 12px 16px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  border-bottom: 1.5px solid var(--border-base);
+}
+
+/* 斑马条纹 - 隔行变色，增强行间区分 */
+.data-table tbody tr:nth-child(even) td {
+  background: rgba(0,0,0,0.02);
+}
+
+.data-table tr:hover td {
+  background: var(--surface-50) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .data-table tbody tr:nth-child(even) td {
+    background: rgba(255,255,255,0.03);
+  }
+}
+
+/* ═══════════════════════════════════════════
+   Month Navigation
+   ═══════════════════════════════════════════ */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-2xl);
+}
+
+.month-nav button {
+  background: var(--surface-50);
+  border: 1.5px solid var(--border-base);
+  border-radius: var(--radius-md);
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+  transition: all var(--dur-fast) var(--ease-out-quart);
+}
+
+.month-nav button:hover {
+  background: var(--pri-500);
+  color: #fff;
+  border-color: var(--pri-500);
+}
+
+.month-nav .month-label {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 200px;
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════════
+   Todo Items
+   ═══════════════════════════════════════════ */
+.todo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--surface-50);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-md);
+  border: 1px solid var(--border-light);
+  transition: all var(--dur-fast) var(--ease-out-quart);
+  animation: todoSlideIn .35s var(--ease-out-quart) both;
+}
+
+@keyframes todoSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.todo-item:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.todo-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── Todo Body ── */
+.todo-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-text-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.todo-text {
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  word-break: break-word;
+  line-height: var(--leading-relaxed);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out-quart);
+  flex: 1;
+  padding: 2px 0;
+}
+
+.todo-text:hover { color: var(--color-primary); }
+
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  color: var(--text-tertiary);
+  cursor: default;
+}
+
+.todo-edit-input {
+  flex: 1;
+  border: 1.5px solid rgba(16,185,129,.4);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-size: var(--text-base);
+  font-family: var(--font-sans);
+  outline: none;
+  color: var(--text-primary);
+  background: var(--surface-0);
+  min-width: 0;
+  box-shadow: 0 0 0 3px rgba(16,185,129,.12);
+}
+
+.todo-meta {
+  margin-top: 6px;
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  font-size: var(--text-xs);
+  align-items: center;
+}
+
+.meta-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: var(--surface-100);
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: var(--text-xs);
+}
+
+.meta-tag.deadline {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.meta-tag.deadline.overdue {
+  background: #fef2f2;
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.meta-tag.progress-count {
+  background: #eff6ff;
+  color: #2563eb;
+  cursor: default;
+}
+
+/* ── Action Buttons ── */
+.todo-actions {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-tertiary);
+  font-size: var(--text-base);
+  border-radius: var(--radius-sm);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--dur-fast), background var(--dur-fast), transform var(--dur-fast);
+}
+
+.action-btn.btn-edit:hover   { color: var(--color-primary); background: rgba(16,185,129,.08); transform: scale(1.1); }
+.action-btn.btn-del:hover    { color: var(--color-error); background: #fef2f2; transform: scale(1.1); }
+.action-btn.btn-save:hover   { color: #16a34a; background: rgba(16,185,129,.08); transform: scale(1.1); }
+.action-btn.btn-cancel:hover { color: #94a3b8; background: var(--surface-100); transform: scale(1.1); }
+
+/* ── Deadline Pick ── */
+.ddl-pick {
+  border: 1.5px solid var(--border-light);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: .8125rem;
+  outline: none;
+  color: var(--text-primary);
+  background: var(--surface-0);
+  cursor: pointer;
+}
+
+/* Todo Filter */
+.todo-filter-bar {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.todo-filter-btn {
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-light);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-out-quart);
+}
+
+.todo-filter-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.todo-filter-btn.active {
+  background: linear-gradient(135deg, #D62F8B, #86A8E7, #5FFBF1);
+  border-color: transparent;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 12px rgba(214,47,139,0.3);
+}
+
+.todo-filter-btn:hover:not(.active) {
+  border-color: #86A8E7;
+  color: #86A8E7;
+}
+
+.todo-overdue .todo-deadline {
+  color: var(--color-error) !important;
+  font-weight: 600;
+}
+
+.todo-item.overdue {
+  border-color: rgba(239,68,68,0.3);
+}
+
+/* ═══════════════════════════════════════════
+   Progress Tracking (Timeline)
+   ═══════════════════════════════════════════ */
+.progress-section {
+  margin-top: var(--space-md);
+  border: 1px solid #dbeafe;
+  border-radius: var(--radius-md);
+  background: var(--surface-0);
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .progress-section { border-color: rgba(59,130,246,.15); }
+}
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px 6px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+  border-bottom: 1px solid #dbeafe;
+}
+
+@media (prefers-color-scheme: dark) {
+  .progress-header {
+    background: linear-gradient(135deg, rgba(59,130,246,.08) 0%, rgba(59,130,246,.04) 100%);
+    border-bottom-color: rgba(59,130,246,.1);
+    color: var(--text-primary);
+  }
+}
+
+.ph-count {
+  margin-left: auto;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: #60a5fa;
+  background: #dbeafe;
+  padding: 1px 8px;
+  border-radius: 100px;
+}
+
+.progress-timeline {
+  padding: 8px 14px 10px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.progress-timeline::-webkit-scrollbar { width: 4px; }
+.progress-timeline::-webkit-scrollbar-track { background: transparent; }
+.progress-timeline::-webkit-scrollbar-thumb {
+  background: #bfdbfe;
+  border-radius: 4px;
+}
+
+.progress-item {
+  display: flex;
+  gap: 10px;
+  position: relative;
+  padding-bottom: 10px;
+  animation: progSlideIn .25s var(--ease-out-quart) both;
+}
+
+@keyframes progSlideIn {
+  from { opacity: 0; transform: translateX(-4px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.progress-item:last-child { padding-bottom: 0; }
+
+.pt-line-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 18px;
+  position: relative;
+}
+
+.pt-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: 2px solid rgba(16,185,129,.35);
+  flex-shrink: 0;
+  z-index: 1;
+  margin-top: 4px;
+}
+
+.pt-vline {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.5px;
+  background: linear-gradient(to bottom, rgba(16,185,129,.2), transparent);
+  min-height: 8px;
+}
+
+.progress-item:last-child .pt-vline { display: none; }
+
+.pt-content {
+  flex: 1;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.pt-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pt-text {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  line-height: var(--leading-relaxed);
+  word-break: break-word;
+}
+
+.pt-date {
+  font-size: 0.6875rem;
+  color: #93c5fd;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pt-delete {
+  background: none;
+  border: none;
+  color: #fca5a5;
+  cursor: pointer;
+  font-size: 0.6875rem;
+  padding: 0 2px;
+  border-radius: 4px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: color var(--dur-fast), opacity var(--dur-fast);
+  opacity: 0;
+}
+
+.progress-item:hover .pt-delete { opacity: 1; }
+.pt-delete:hover { color: var(--color-error); }
+
+/* ── Progress Add Area ── */
+.progress-add-area {
+  padding: 8px 12px 10px;
+  border-top: 1px dashed #dbeafe;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  .progress-add-area { border-top-color: rgba(59,130,246,.12); }
+}
+
+.pg-input {
+  flex: 1;
+  border: 1.5px solid #bfdbfe;
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: var(--text-sm);
+  font-family: var(--font-sans);
+  outline: none;
+  color: var(--text-primary);
+  background: var(--surface-0);
+  transition: border-color var(--dur-fast);
+}
+
+.pg-input::placeholder { color: #93c5fd; }
+
+.pg-input:focus {
+  border-color: var(--color-info);
+  box-shadow: 0 0 0 2px rgba(59,130,246,.12);
+}
+
+.pg-date-input {
+  border: 1.5px solid #bfdbfe;
+  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+  font-size: 0.6875rem;
+  font-family: var(--font-sans);
+  outline: none;
+  color: var(--text-primary);
+  background: var(--surface-0);
+  cursor: pointer;
+  flex-shrink: 0;
+  width: 130px;
+  transition: border-color var(--dur-fast);
+}
+
+.pg-date-input:focus { border-color: var(--color-info); }
+
+/* ── Progress Empty ── */
+.progress-empty {
+  text-align: center;
+  padding: 14px 0 10px;
+  color: #93c5fd;
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 600px) {
+  .progress-add-area { flex-wrap: wrap; }
+  .progress-add-area .pg-date-input { width: 100%; }
+  .progress-timeline { max-height: 180px; }
+}
+
+/* ═══════════════════════════════════════════
+   Responsive
+   ═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .app-container {
+    padding: var(--space-md);
+  }
+
+  .app-header {
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+  }
+
+  .tabs-nav {
+    flex-direction: column;
+  }
+
+  .auth-container {
+    padding: var(--space-xl);
+    margin: 20px auto;
+  }
+
+  .auth-card {
+    padding: var(--space-2xl);
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .data-table {
+    font-size: var(--text-xs);
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading" class="loading">
+  <div class="spinner"></div>
+  <p id="loading-text">Loading WorkRecord...</p>
+</div>
+
+<!-- Auth Container -->
+<div id="auth-container" class="auth-container" style="display:none;">
+  <div class="auth-card">
+    <h1 class="auth-title" id="auth-title" style="background: linear-gradient(135deg, #D62F8B, #86A8E7, #5FFBF1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">WorkRecord</h1>
+    
+    <div class="form-group">
+      <label class="form-label">邮箱</label>
+      <input type="email" id="auth-email" class="form-input" placeholder="your@email.com">
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">密码</label>
+      <input type="password" id="auth-password" class="form-input" placeholder="请输入密码">
+    </div>
+    
+    <button class="btn-primary" id="btn-auth" style="width:100%;margin-top:var(--space-lg);">
+      登录
+    </button>
+    
+    <p class="auth-toggle">
+      <span id="auth-toggle-text">还没有账号？</span>
+      <a id="auth-toggle-link">立即注册</a>
+    </p>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="app-container" class="app-container" style="display:none;">
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <div>
+        <h1 class="app-logo">WorkRecord</h1>
+        <div class="app-subtitle">Track work efficiently & scientifically</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="user-center" id="user-center">
+        <div class="user-trigger" id="user-trigger" onclick="toggleUserCenter()">
+          <div class="uc-avatar" id="uc-avatar-small">👤</div>
+          <span class="uc-nickname" id="uc-nickname"></span>
+          <span class="uc-arrow">▼</span>
+        </div>
+        <div class="user-dropdown" id="user-dropdown">
+          <div class="ud-header">
+            <div class="ud-avatar" id="ud-avatar-big">👤</div>
+            <div class="ud-nickname" id="ud-nickname-display" onclick="editNickname()">
+              <span id="ud-nickname-text">未设置昵称</span>
+              <span class="edit-icon">✏️</span>
+            </div>
+            <div class="ud-email" id="ud-email"></div>
+          </div>
+          <div class="ud-body" id="ud-body">
+            <div class="ud-avatar-picker" id="ud-avatar-picker"></div>
+            <div class="ud-confirm-row" id="ud-confirm-row" style="display:none;">
+              <button class="ud-confirm-btn confirm" onclick="confirmAvatarChange()">确认更换</button>
+              <button class="ud-confirm-btn cancel" onclick="cancelAvatarChange()">取消</button>
+            </div>
+          </div>
+          <div class="ud-menu">
+            <button class="ud-menu-item" onclick="showProfileModal()">
+              <span>👤</span> 用户信息
+            </button>
+            <button class="ud-menu-item" onclick="showAvatarPicker()">
+              <span>🎨</span> 更换头像
+            </button>
+            <button class="ud-menu-item" onclick="showChangePasswordModal()">
+              <span>🔐</span> 修改密码
+            </button>
+            <button class="ud-menu-item danger" onclick="handleLogout()">
+              <span>🚪</span> 退出登录
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tabs Navigation -->
+  <nav class="tabs-nav">
+    <button class="tab-btn active" data-tab="record">📝 今日记录</button>
+    <button class="tab-btn" data-tab="todos">✅ 待办事项</button>
+    <button class="tab-btn" data-tab="history">📊 历史记录</button>
+  </nav>
+
+  <!-- Tab: Today's Record -->
+  <div id="tab-record" class="tab-content active">
+    <div class="glass-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-xl);flex-wrap:wrap;gap:var(--space-md);">
+        <h2 style="font-size:var(--text-xl);font-weight:700;margin:0;">
+          📅 工作记录
+        </h2>
+        <div style="display:flex;align-items:center;gap:var(--space-sm);">
+          <label style="font-size:var(--text-sm);font-weight:600;color:var(--text-secondary);white-space:nowrap;">选择日期：</label>
+          <input type="date" id="record-date-picker" class="form-input" style="width:170px;padding:8px 12px;"
+                 onchange="onDateChanged(this.value)">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">📌 出勤状态</label>
+        <select id="record-status" class="form-select">
+          <option value="出勤">✅ 出勤</option>
+          <option value="请假">🏖️ 请假</option>
+          <option value="休息">😴 休息</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">⏰ 加班时长（小时）</label>
+        <input type="number" id="record-overtime" class="form-input" 
+               min="0" max="24" step="0.5" value="0" placeholder="0">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">📝 工作内容</label>
+        <textarea id="record-content" class="form-textarea" 
+                  placeholder="记录今天完成的工作..."></textarea>
+      </div>
+
+      <button class="btn-primary" id="btn-save-record">
+        💾 保存记录
+      </button>
+      
+      <p id="record-saved-tip" style="margin-top:var(--space-md);font-size:var(--text-sm);color:var(--pri-600);display:none;">
+        ✅ 已保存到云端
+      </p>
+    </div>
+  </div>
+
+  <!-- Tab: Todos -->
+  <div id="tab-todos" class="tab-content">
+    <div class="glass-card">
+      <h2 style="font-size:var(--text-xl);font-weight:700;margin-bottom:var(--space-xl);">
+        ✅ 待办事项
+      </h2>
+      
+      <div style="display:flex;gap:var(--space-md);margin-bottom:var(--space-md);flex-wrap:wrap;">
+        <input type="text" id="todo-input" class="form-input" 
+               placeholder="添加新任务..." style="flex:1;min-width:200px;">
+        <input type="date" id="todo-deadline" class="form-input" style="width:160px;">
+        <button class="btn-primary" id="btn-add-todo">添加</button>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="todo-filter-bar">
+        <button class="todo-filter-btn active" data-filter="all">全部</button>
+        <button class="todo-filter-btn" data-filter="pending">待办</button>
+        <button class="todo-filter-btn" data-filter="done">已完成</button>
+        <button class="todo-filter-btn" data-filter="overdue">已逾期</button>
+      </div>
+
+      <div id="todo-list">
+        <!-- Todo items will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: History -->
+  <div id="tab-history" class="tab-content">
+    <!-- Month Navigation -->
+    <div class="month-nav">
+      <button id="btn-prev-month">◀</button>
+      <span class="month-label" id="month-label"></span>
+      <button id="btn-next-month">▶</button>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-total-days">0</div>
+        <div class="stat-label">总天数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-work-days">0</div>
+        <div class="stat-label">出勤天数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-leave-days">0</div>
+        <div class="stat-label">请假/休息</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-overtime">0h</div>
+        <div class="stat-label">加班时长</div>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="glass-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-lg);">
+        <h3 style="font-size:var(--text-lg);font-weight:700;">📋 详细记录</h3>
+        <button class="btn-secondary" id="btn-export" style="font-size:var(--text-sm);">
+          📥 导出数据
+        </button>
+      </div>
+      
+      <div style="overflow-x:auto;">
+        <table class="data-table" id="history-table">
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>状态</th>
+              <th>加班(h)</th>
+              <th>工作内容</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <!-- Records will be inserted here -->
+          </tbody>
+        </table>
+      </div>
+      
+      <p id="history-empty" style="text-align:center;padding:var(--space-2xl);color:var(--text-tertiary);display:none;">
+        📭 本月暂无记录
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// Configuration
+// ═══════════════════════════════════════════
+const SUPABASE_URL = 'https://zhydwhvteukrtckbitrq.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpoeWR3aHZ0ZXVrcnRja2JpdHJxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkzMzY5NDgsImV4cCI6MjA5NDkxMjk0OH0.7qwJbw1I2VNRmaUQpk1BgEjN1H2zyathMoJN1UgxA30';
+
+// ═══════════════════════════════════════════
+// State Management
+// ═══════════════════════════════════════════
+let currentUser = null;
+let accessToken = null;
+let refreshToken = null;
+let isLoginMode = true;
+let todos = [];
+let todoFilter = 'all'; // all | pending | done | overdue
+let editingId = null; // editing task id
+let cloudRecords = [];
+let currentYear = new Date().getFullYear();
+let currentMonth = new Date().getMonth() + 1;
+let selectedDate = new Date().toISOString().split('T')[0]; // 当前选中的日期
+
+// Session persistence (same key as old version for compatibility)
+const SESSION_KEY = 'dw_session';
+
+function saveSession() {
+  if (accessToken && refreshToken) {
+    localStorage.setItem(SESSION_KEY, JSON.stringify({
+      accessToken, refreshToken, email: currentUser ? currentUser.email : ''
+    }));
+  }
+}
+
+function loadSession() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SESSION_KEY));
+    if (s && s.accessToken) return s;
+  } catch(e) {}
+  return null;
+}
+
+function clearSession() {
+  localStorage.removeItem(SESSION_KEY);
+}
+
+// ═══════════════════════════════════════════
+// Utility Functions
+// ═══════════════════════════════════════════
+function showToast(message, type = 'success') {
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(400px)';
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+function hideLoading() {
+  const loadingEl = document.getElementById('loading');
+  if (loadingEl) {
+    loadingEl.classList.add('hidden');
+  }
+}
+
+function showLoading(text = '正在加载...') {
+  const loadingEl = document.getElementById('loading');
+  const loadingText = document.getElementById('loading-text');
+  if (loadingEl) {
+    loadingEl.classList.remove('hidden');
+  }
+  if (loadingText) {
+    loadingText.textContent = text;
+  }
+}
+
+// ═══════════════════════════════════════════
+// Supabase API Helpers (same as old version - proven to work)
+// ═══════════════════════════════════════════
+function apiHeaders(auth) {
+  const h = { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' };
+  if (auth) h['Authorization'] = 'Bearer ' + auth;
+  return h;
+}
+
+async function apiGet(path, auth) {
+  const res = await fetch(SUPABASE_URL + path, { headers: apiHeaders(auth) });
+  if (!res.ok) { const e = await res.text(); throw new Error(e); }
+  return res.json();
+}
+
+async function apiPost(path, body, auth, upsertHeaders) {
+  const headers = apiHeaders(auth);
+  if (upsertHeaders) Object.assign(headers, upsertHeaders);
+  const res = await fetch(SUPABASE_URL + path, {
+    method: 'POST', headers, body: JSON.stringify(body)
+  });
+  if (!res.ok) { const e = await res.text(); throw new Error(e); }
+  return res.json();
+}
+
+async function apiPatch(path, body, auth) {
+  const res = await fetch(SUPABASE_URL + path, {
+    method: 'PATCH', headers: apiHeaders(auth), body: JSON.stringify(body)
+  });
+  if (!res.ok) { const e = await res.text(); throw new Error(e); }
+  return res.json();
+}
+
+async function apiDelete(path, auth) {
+  const res = await fetch(SUPABASE_URL + path, {
+    method: 'DELETE', headers: apiHeaders(auth)
+  });
+  if (!res.ok) { const e = await res.text(); throw new Error(e); }
+}
+
+// ═══════════════════════════════════════════
+// Authentication Functions
+// ═══════════════════════════════════════════
+async function checkAuth() {
+  // Try to restore saved session (same as old version)
+  const saved = loadSession();
+  if (saved) {
+    accessToken = saved.accessToken;
+    refreshToken = saved.refreshToken;
+    try {
+      const user = await apiGet('/auth/v1/user', accessToken);
+      currentUser = user;
+      showAppScreen();
+      return;
+    } catch(e) {
+      // Token expired, try refreshing
+      try {
+        await refreshAccessToken();
+        const user = await apiGet('/auth/v1/user', accessToken);
+        currentUser = user;
+        saveSession();
+        showAppScreen();
+        return;
+      } catch(e2) {
+        clearSession();
+      }
+    }
+  }
+  showAuthScreen();
+  hideLoading();
+}
+
+async function refreshAccessToken() {
+  const data = await apiPost('/auth/v1/token?grant_type=refresh_token',
+    { refresh_token: refreshToken }, null);
+  accessToken = data.access_token;
+  refreshToken = data.refresh_token;
+}
+
+function getAuthErrorMessage(errStr) {
+  if (!errStr) return '操作失败，请重试';
+  try {
+    const obj = JSON.parse(errStr);
+    const msg = obj.msg || obj.message || errStr;
+    if (msg.includes('Invalid login credentials')) return '邮箱或密码错误';
+    if (msg.includes('already been registered') || msg.includes('already registered')) return '该邮箱已注册，请直接登录';
+    return msg;
+  } catch(e) {}
+  if (errStr.includes('401') || errStr.includes('Invalid')) return '邮箱或密码错误';
+  return errStr;
+}
+
+function showAuthScreen() {
+  document.getElementById('auth-container').style.display = 'block';
+  document.getElementById('app-container').style.display = 'none';
+  hideLoading();
+}
+
+async function showAppScreen() {
+  document.getElementById('auth-container').style.display = 'none';
+  document.getElementById('app-container').style.display = 'block';
+  document.getElementById('app-container').classList.add('visible');
+  
+  // Initialize user center (loads profile from cloud)
+  await initUserCenter();
+  
+  hideLoading();
+  
+  // Initialize date picker
+  selectedDate = new Date().toISOString().split('T')[0];
+  const datePicker = document.getElementById('record-date-picker');
+  if (datePicker) datePicker.value = selectedDate;
+  
+  loadTodos();
+  loadRecordsFromCloud();
+}
+
+async function handleAuth() {
+  const email = document.getElementById('auth-email').value.trim();
+  const password = document.getElementById('auth-password').value;
+
+  if (!email || !password) {
+    showToast('请填写邮箱和密码', 'error');
+    return;
+  }
+
+  showLoading('正在验证...');
+
+  try {
+    if (isLoginMode) {
+      const data = await apiPost('/auth/v1/token?grant_type=password',
+        { email, password }, null);
+      accessToken = data.access_token;
+      refreshToken = data.refresh_token;
+      currentUser = data.user;
+    } else {
+      const data = await apiPost('/auth/v1/signup',
+        { email, password }, null);
+      accessToken = data.access_token;
+      refreshToken = data.refresh_token;
+      currentUser = data.user;
+    }
+    
+    if (!currentUser) {
+      showToast('操作失败', 'error');
+      hideLoading();
+      return;
+    }
+    
+    saveSession();
+    showToast(isLoginMode ? '登录成功！' : '注册成功！', 'success');
+    showAppScreen();
+    
+  } catch (error) {
+    console.error('Auth error:', error);
+    showToast(getAuthErrorMessage(error.message), 'error');
+    hideLoading();
+  }
+}
+
+async function handleLogout() {
+  try {
+    await apiPost('/auth/v1/logout', {}, accessToken);
+  } catch(e) {}
+  
+  clearSession();
+  currentUser = null;
+  accessToken = null;
+  refreshToken = null;
+  cloudRecords = [];
+  todos = [];
+  showAuthScreen();
+  showToast('已退出登录', 'info');
+}
+
+/* ── User Center ── */
+const AVATAR_OPTIONS = ['👤','🐱','🐶','🦊','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐔','🐧','🐦','🦄','🐙','🦋','🌵','🍀','⭐','🌈','🔥','💎','🚀','🎯','🎨','🎵','⚡','🌙'];
+let userNickname = '';
+let userAvatar = '👤';
+let userGender = '';
+let userBirthday = '';
+let userAddress = '';
+
+async function initUserCenter() {
+  // 1. Try loading from cloud (profiles table)
+  if (accessToken) {
+    try {
+      const profiles = await apiGet('/rest/v1/profiles?select=*&limit=1', accessToken);
+      if (profiles && profiles.length > 0) {
+        const p = profiles[0];
+        userNickname = p.nickname || '';
+        userAvatar = p.avatar || '👤';
+        userGender = p.gender || '';
+        userBirthday = p.birthday || '';
+        userAddress = p.address || '';
+        // Cache all to localStorage
+        localStorage.setItem('wr_nickname', userNickname);
+        localStorage.setItem('wr_avatar', userAvatar);
+        localStorage.setItem('wr_gender', userGender);
+        localStorage.setItem('wr_birthday', userBirthday);
+        localStorage.setItem('wr_address', userAddress);
+      } else {
+        // No profile yet — create one with current local values
+        userNickname = localStorage.getItem('wr_nickname') || '';
+        userAvatar = localStorage.getItem('wr_avatar') || '👤';
+        userGender = localStorage.getItem('wr_gender') || '';
+        userBirthday = localStorage.getItem('wr_birthday') || '';
+        userAddress = localStorage.getItem('wr_address') || '';
+        apiPost('/rest/v1/profiles', {
+          id: currentUser.id,
+          nickname: userNickname,
+          avatar: userAvatar,
+          gender: userGender,
+          birthday: userBirthday,
+          address: userAddress
+        }, accessToken).catch(() => {});
+      }
+    } catch(e) {
+      console.warn('加载云端资料失败，使用本地缓存', e);
+      userNickname = localStorage.getItem('wr_nickname') || '';
+      userAvatar = localStorage.getItem('wr_avatar') || '👤';
+      userGender = localStorage.getItem('wr_gender') || '';
+      userBirthday = localStorage.getItem('wr_birthday') || '';
+      userAddress = localStorage.getItem('wr_address') || '';
+    }
+  } else {
+    userNickname = localStorage.getItem('wr_nickname') || '';
+    userAvatar = localStorage.getItem('wr_avatar') || '👤';
+    userGender = localStorage.getItem('wr_gender') || '';
+    userBirthday = localStorage.getItem('wr_birthday') || '';
+    userAddress = localStorage.getItem('wr_address') || '';
+  }
+  
+  // Set email display
+  const emailEl = document.getElementById('ud-email');
+  if (emailEl && currentUser && currentUser.email) {
+    emailEl.textContent = currentUser.email;
+  }
+  
+  // Render avatar picker
+  const picker = document.getElementById('ud-avatar-picker');
+  if (picker) {
+    picker.innerHTML = AVATAR_OPTIONS.map(a => 
+      `<div class="ud-avatar-option${a === userAvatar ? ' selected' : ''}" onclick="selectAvatar('${a}')">${a}</div>`
+    ).join('');
+  }
+  
+  // Update displays
+  updateUserDisplay();
+}
+
+function updateUserDisplay() {
+  const smallAvatar = document.getElementById('uc-avatar-small');
+  const bigAvatar = document.getElementById('ud-avatar-big');
+  const nickText = document.getElementById('ud-nickname-text');
+  const ucNick = document.getElementById('uc-nickname');
+  
+  if (smallAvatar) smallAvatar.textContent = userAvatar;
+  if (bigAvatar) bigAvatar.textContent = userAvatar;
+  if (nickText) nickText.textContent = userNickname || '未设置昵称';
+  if (ucNick) ucNick.textContent = userNickname || '用户';
+}
+
+function toggleUserCenter() {
+  const uc = document.getElementById('user-center');
+  if (uc) uc.classList.toggle('open');
+}
+
+function selectAvatar(avatar) {
+  // 仅预览：更新大头像显示，不立即保存
+  const bigAvatar = document.getElementById('ud-avatar-big');
+  if (bigAvatar) bigAvatar.textContent = avatar;
+  // 高亮选中项
+  document.querySelectorAll('.ud-avatar-option').forEach(el => {
+    el.classList.toggle('selected', el.textContent === avatar);
+  });
+  // 显示确认按钮区域
+  const confirmRow = document.getElementById('ud-confirm-row');
+  if (confirmRow) confirmRow.style.display = 'flex';
+  // 暂存预览选择的头像
+  window._pendingAvatar = avatar;
+}
+
+function showAvatarPicker() {
+  const body = document.getElementById('ud-body');
+  const menu = document.querySelector('.ud-menu');
+  const confirmRow = document.getElementById('ud-confirm-row');
+  if (body) { body.classList.add('visible'); body.style.display = 'block'; }
+  if (menu) menu.style.display = 'none';
+  if (confirmRow) confirmRow.style.display = 'none';
+  // 预览当前已保存的头像
+  const bigAvatar = document.getElementById('ud-avatar-big');
+  if (bigAvatar) bigAvatar.textContent = userAvatar;
+  window._pendingAvatar = userAvatar;
+}
+
+function confirmAvatarChange() {
+  if (window._pendingAvatar) {
+    userAvatar = window._pendingAvatar;
+    localStorage.setItem('wr_avatar', userAvatar);
+    
+    // Sync to cloud
+    syncProfileToCloud();
+    
+    updateUserDisplay();
+  }
+  closeAvatarPicker();
+  showToast('头像已更新', 'success');
+}
+
+function cancelAvatarChange() {
+  // 恢复原来头像
+  const bigAvatar = document.getElementById('ud-avatar-big');
+  if (bigAvatar) bigAvatar.textContent = userAvatar;
+  closeAvatarPicker();
+}
+
+function closeAvatarPicker() {
+  const body = document.getElementById('ud-body');
+  const menu = document.querySelector('.ud-menu');
+  const confirmRow = document.getElementById('ud-confirm-row');
+  if (body) { body.classList.remove('visible'); body.style.display = 'none'; }
+  if (menu) menu.style.display = '';
+  if (confirmRow) confirmRow.style.display = 'none';
+  window._pendingAvatar = null;
+}
+
+// Upsert profile to cloud
+function syncProfileToCloud() {
+  if (!accessToken || !currentUser) return;
+  apiPost('/rest/v1/profiles', {
+    id: currentUser.id,
+    nickname: userNickname,
+    avatar: userAvatar,
+    gender: userGender,
+    birthday: userBirthday,
+    address: userAddress,
+    updated_at: new Date().toISOString()
+  }, accessToken, { 'Prefer': 'resolution=merge-duplicates' }).catch(e => {
+    console.warn('云端同步资料失败', e);
+  });
+}
+
+function showChangePasswordModal() {
+  const modal = document.getElementById('change-password-modal');
+  const oldPwd = document.getElementById('modal-old-password');
+  const newPwd = document.getElementById('modal-new-password');
+  const confirmPwd = document.getElementById('modal-confirm-password');
+  if (oldPwd) oldPwd.value = '';
+  if (newPwd) newPwd.value = '';
+  if (confirmPwd) confirmPwd.value = '';
+  if (modal) modal.classList.add('visible');
+}
+
+function closeChangePasswordModal() {
+  const modal = document.getElementById('change-password-modal');
+  if (modal) modal.classList.remove('visible');
+}
+
+/* ── Profile Modal ── */
+function showProfileModal() {
+  const modal = document.getElementById('profile-modal');
+  if (!modal) return;
+  
+  // Fill current values from profile data or localStorage
+  document.getElementById('profile-nickname').value = userNickname || '';
+  document.getElementById('profile-gender').value = userGender || '';
+  document.getElementById('profile-birthday').value = userBirthday || '';
+  document.getElementById('profile-address').value = userAddress || '';
+  
+  if (currentUser && currentUser.email) {
+    document.getElementById('profile-email').textContent = currentUser.email;
+  }
+  
+  modal.classList.add('visible');
+}
+
+function closeProfileModal() {
+  const modal = document.getElementById('profile-modal');
+  if (modal) modal.classList.remove('visible');
+}
+
+function saveProfile() {
+  userNickname = document.getElementById('profile-nickname').value.trim();
+  userGender = document.getElementById('profile-gender').value;
+  userBirthday = document.getElementById('profile-birthday').value;
+  userAddress = document.getElementById('profile-address').value.trim();
+  
+  // Save to localStorage cache
+  localStorage.setItem('wr_nickname', userNickname);
+  localStorage.setItem('wr_gender', userGender);
+  localStorage.setItem('wr_birthday', userBirthday);
+  localStorage.setItem('wr_address', userAddress);
+  
+  // Sync to cloud
+  syncProfileToCloud();
+  
+  // Update displays
+  updateUserDisplay();
+  
+  closeProfileModal();
+  showToast('个人信息已保存', 'success');
+}
+
+async function changePassword() {
+  const oldPwd = document.getElementById('modal-old-password');
+  const newPwd = document.getElementById('modal-new-password');
+  const confirmPwd = document.getElementById('modal-confirm-password');
+  if (!oldPwd || !newPwd || !confirmPwd) return;
+
+  const oldVal = oldPwd.value;
+  const newVal = newPwd.value;
+  const confirmVal = confirmPwd.value;
+
+  if (!oldVal) { showToast('请输入旧密码', 'error'); return; }
+  if (!newVal || newVal.length < 6) { showToast('新密码至少需要6位', 'error'); return; }
+  if (newVal !== confirmVal) { showToast('两次输入的新密码不一致', 'error'); return; }
+  if (oldVal === newVal) { showToast('新密码不能与旧密码相同', 'error'); return; }
+  if (!accessToken) { showToast('请先登录', 'error'); return; }
+
+  showLoading('正在验证旧密码...');
+
+  // Step 1: verify old password by attempting a re-login
+  try {
+    const verifyResp = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY
+      },
+      body: JSON.stringify({
+        email: currentUser.email,
+        password: oldVal
+      })
+    });
+
+    if (!verifyResp.ok) {
+      hideLoading();
+      showToast('旧密码不正确', 'error');
+      return;
+    }
+  } catch(e) {
+    hideLoading();
+    showToast('网络错误，无法验证旧密码', 'error');
+    return;
+  }
+
+  showLoading('正在修改密码...');
+  try {
+    const resp = await fetch(SUPABASE_URL + '/auth/v1/user', {
+      method: 'PUT',
+      headers: {
+        'Authorization': 'Bearer ' + accessToken,
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY
+      },
+      body: JSON.stringify({ password: newVal })
+    });
+    hideLoading();
+    if (resp.ok) {
+      closeChangePasswordModal();
+      showToast('密码修改成功，请重新登录', 'success');
+      setTimeout(() => { handleLogout(); }, 2000);
+    } else {
+      const err = await resp.json().catch(() => ({}));
+      showToast('修改失败：' + (err.message || '未知错误'), 'error');
+    }
+  } catch(e) {
+    hideLoading();
+    showToast('网络错误，请重试', 'error');
+  }
+}
+
+function editNickname() {
+  event.stopPropagation();  // 防止冒泡关闭用户中心
+  const nickText = document.getElementById('ud-nickname-text');
+  const display = document.getElementById('ud-nickname-display');
+  if (!nickText || !display) return;
+  
+  const current = userNickname;
+  display.innerHTML = `<input class="ud-nickname-input" id="ud-nickname-input" value="${escHtml(current)}" maxlength="20" 
+    onkeydown="if(event.key==='Enter')saveNickname();if(event.key==='Escape')cancelNickname()" />`;
+  
+  setTimeout(() => {
+    const input = document.getElementById('ud-nickname-input');
+    if (input) { input.focus(); input.select(); }
+  }, 30);
+}
+
+function saveNickname() {
+  const input = document.getElementById('ud-nickname-input');
+  if (!input) return;
+  userNickname = input.value.trim();
+  localStorage.setItem('wr_nickname', userNickname);
+  
+  // Sync to cloud
+  syncProfileToCloud();
+  
+  updateUserDisplay();
+  // Restore display mode
+  const display = document.getElementById('ud-nickname-display');
+  if (display) {
+    display.innerHTML = `<span id="ud-nickname-text">${userNickname || '未设置昵称'}</span><span class="edit-icon">✏️</span>`;
+  }
+}
+
+function cancelNickname() {
+  const display = document.getElementById('ud-nickname-display');
+  if (display) {
+    display.innerHTML = `<span id="ud-nickname-text">${userNickname || '未设置昵称'}</span><span class="edit-icon">✏️</span>`;
+  }
+}
+
+// ═══════════════════════════════════════════
+// Cloud Records Functions (using same API as old version)
+// ═══════════════════════════════════════════
+async function loadRecordsFromCloud() {
+  if (!accessToken) return;
+  
+  showLoading('正在加载云端记录...');
+  
+  try {
+    // Same API call pattern as the old version
+    const data = await apiGet('/rest/v1/work_records?select=*&order=date.desc', accessToken);
+    
+    cloudRecords = (data || []);
+    console.log('Loaded records from cloud:', cloudRecords.length);
+    
+    loadSelectedDateRecord();
+    updateHistoryView();
+    
+    hideLoading();
+  } catch (err) {
+    console.error('Exception loading records:', err);
+    hideLoading();
+  }
+}
+
+function loadSelectedDateRecord() {
+  const record = cloudRecords.find(r => r.date === selectedDate);
+  
+  if (record) {
+    document.getElementById('record-status').value = record.status || '出勤';
+    document.getElementById('record-overtime').value = record.overtime || 0;
+    document.getElementById('record-content').value = record.content || '';
+  } else {
+    // 清空表单，准备填写新记录
+    document.getElementById('record-status').value = '出勤';
+    document.getElementById('record-overtime').value = 0;
+    document.getElementById('record-content').value = '';
+  }
+}
+
+function onDateChanged(dateVal) {
+  selectedDate = dateVal;
+  loadSelectedDateRecord();
+}
+
+async function saveRecordToCloud() {
+  if (!currentUser) {
+    showToast('请先登录', 'error');
+    return;
+  }
+  
+  const dateVal = selectedDate;
+  const status = document.getElementById('record-status').value;
+  const overtime = parseFloat(document.getElementById('record-overtime').value) || 0;
+  const content = document.getElementById('record-content').value;
+  
+  showLoading('正在保存...');
+  
+  try {
+    // Check if record exists for the selected date (same pattern as old version)
+    const existUrl = '/rest/v1/work_records?select=id&date=eq.' + encodeURIComponent(dateVal);
+    const existing = await apiGet(existUrl, accessToken);
+    
+    if (existing && existing.length > 0) {
+      // Update existing record
+      await apiPatch('/rest/v1/work_records?id=eq.' + existing[0].id, {
+        date: dateVal,
+        status: status,
+        overtime: overtime,
+        content: content,
+        updated_at: new Date().toISOString()
+      }, accessToken);
+    } else {
+      // Insert new record with user_id for RLS
+      await apiPost('/rest/v1/work_records', {
+        date: dateVal,
+        status: status,
+        overtime: overtime,
+        content: content,
+        updated_at: new Date().toISOString(),
+        user_id: currentUser.id
+      }, accessToken);
+    }
+    
+    // Reload records from cloud to refresh local cache
+    await loadRecordsFromCloud();
+    
+    const tip = document.getElementById('record-saved-tip');
+    tip.style.display = 'block';
+    setTimeout(() => { tip.style.display = 'none'; }, 2000);
+    
+    showToast('记录已保存到云端', 'success');
+  } catch (err) {
+    console.error('Exception saving record:', err);
+    showToast('保存失败，请重试', 'error');
+    hideLoading();
+  }
+}
+
+// ═══════════════════════════════════════════
+// History View Functions
+// ═══════════════════════════════════════════
+function updateHistoryView() {
+  // Update month label
+  const monthLabel = document.getElementById('month-label');
+  monthLabel.textContent = `${currentYear}年${currentMonth}月`;
+  
+  // Filter records for current month
+  const monthRecords = cloudRecords.filter(r => {
+    const d = new Date(r.date);
+    return d.getFullYear() === currentYear && (d.getMonth() + 1) === currentMonth;
+  });
+  
+  // Update statistics
+  updateStatistics(monthRecords);
+  
+  // Update table
+  updateHistoryTable(monthRecords);
+}
+
+function updateStatistics(records) {
+  const totalDays = records.length;
+  const workDays = records.filter(r => r.status === '出勤').length;
+  const leaveDays = records.filter(r => r.status === '请假' || r.status === '休息').length;
+  const overtimeHours = records.reduce((sum, r) => sum + (parseFloat(r.overtime) || 0), 0);
+  
+  document.getElementById('stat-total-days').textContent = totalDays;
+  document.getElementById('stat-work-days').textContent = workDays;
+  document.getElementById('stat-leave-days').textContent = leaveDays;
+  document.getElementById('stat-overtime').textContent = `${overtimeHours.toFixed(1)}h`;
+}
+
+function updateHistoryTable(records) {
+  const tbody = document.getElementById('history-tbody');
+  const emptyMsg = document.getElementById('history-empty');
+  
+  if (records.length === 0) {
+    tbody.innerHTML = '';
+    emptyMsg.style.display = 'block';
+    return;
+  }
+  
+  emptyMsg.style.display = 'none';
+  
+  tbody.innerHTML = records.map(r => {
+    const dateStr = new Date(r.date).toLocaleDateString('zh-CN', { 
+      month: '2-digit', 
+      day: '2-digit',
+      weekday: 'short'
+    });
+    
+    const statusEmoji = r.status === '出勤' ? '✅' : r.status === '请假' ? '🏖️' : '😴';
+    
+    return `
+      <tr>
+        <td>${dateStr}</td>
+        <td>${statusEmoji} ${r.status}</td>
+        <td>${r.overtime || 0}</td>
+        <td>${r.content || '-'}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function changeMonth(delta) {
+  currentMonth += delta;
+  
+  if (currentMonth > 12) {
+    currentMonth = 1;
+    currentYear++;
+  } else if (currentMonth < 1) {
+    currentMonth = 12;
+    currentYear--;
+  }
+  
+  updateHistoryView();
+}
+
+// ═══════════════════════════════════════════
+// Export Function
+// ═══════════════════════════════════════════
+function exportData() {
+  if (cloudRecords.length === 0) {
+    showToast('暂无数据可导出', 'info');
+    return;
+  }
+  
+  // Create CSV content
+  let csv = '\ufeff'; // BOM for Chinese encoding
+  csv += '日期,出勤状态,加班时长(小时),工作内容\n';
+  
+  cloudRecords.forEach(r => {
+    csv += `${r.date},${r.status},${r.overtime || 0},"${(r.content || '').replace(/"/g, '""')}"\n`;
+  });
+  
+  // Download file
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  link.setAttribute('href', url);
+  link.setAttribute('download', `工作记录_${new Date().toISOString().split('T')[0]}.csv`);
+  link.style.visibility = 'hidden';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  
+  showToast('数据已导出', 'success');
+}
+
+// ═══════════════════════════════════════════
+// Todo Functions (Cloud Sync + Local Cache)
+// ═══════════════════════════════════════════
+async function loadTodos() {
+  if (!accessToken) {
+    // 未登录，只从本地加载
+    loadTodosFromLocal();
+    return;
+  }
+
+  // 已登录，从云端加载
+  try {
+    const data = await apiGet('/rest/v1/todos?select=*&order=created_at.desc', accessToken);
+    todos = (data || []).map(r => ({
+      id: r.id,
+      text: r.text,
+      done: r.done,
+      deadline: r.deadline || null,
+      progress: Array.isArray(r.progress) ? r.progress : [],
+      createdAt: r.created_at
+    }));
+    saveTodosToLocal();
+    renderTodos();
+
+    // 云端没有数据，尝试迁移旧本地数据到云端
+    if (todos.length === 0) {
+      await tryMigrateOldTodos();
+    }
+  } catch (e) {
+    console.error('Failed to load todos from cloud:', e);
+    loadTodosFromLocal();
+  }
+}
+
+function loadTodosFromLocal() {
+  const saved = localStorage.getItem('work_app_todos');
+  if (saved) {
+    todos = JSON.parse(saved);
+    renderTodos();
+    return;
+  }
+  // 尝试从旧版「待办.html」迁移
+  const oldData = localStorage.getItem('wb_todos_v3');
+  if (oldData) {
+    try {
+      const oldTodos = JSON.parse(oldData);
+      if (Array.isArray(oldTodos) && oldTodos.length > 0) {
+        todos = oldTodos;
+        saveTodosToLocal();
+        renderTodos();
+        showToast(`已从旧版导入 ${oldTodos.length} 条待办`, 'success');
+      }
+    } catch (err) {
+      console.error('Migrate old todos failed:', err);
+    }
+  }
+}
+
+async function tryMigrateOldTodos() {
+  // 从旧版 key 和本地 key 读取，上传到云端
+  let sourceTodos = [];
+  const oldData = localStorage.getItem('wb_todos_v3');
+  const localData = localStorage.getItem('work_app_todos');
+
+  try {
+    if (oldData) sourceTodos = JSON.parse(oldData);
+  } catch (e) {}
+  
+  if (sourceTodos.length === 0 && localData) {
+    try { sourceTodos = JSON.parse(localData); } catch (e) {}
+  }
+
+  if (!Array.isArray(sourceTodos) || sourceTodos.length === 0) return;
+
+  showLoading('正在同步待办到云端...');
+
+  let migrated = 0;
+  for (const t of sourceTodos) {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/todos`, {
+        method: 'POST',
+        headers: { ...apiHeaders(accessToken), 'Prefer': 'return=representation' },
+        body: JSON.stringify({
+          user_id: currentUser.id,
+          text: t.text || '',
+          done: t.done || false,
+          deadline: t.deadline || null,
+          progress: Array.isArray(t.progress) ? JSON.parse(JSON.stringify(t.progress)) : []
+        })
+      });
+      if (res.ok) {
+        const created = await res.json();
+        if (created && created[0]) {
+          todos.push({
+            id: created[0].id,
+            text: created[0].text,
+            done: created[0].done,
+            deadline: created[0].deadline || null,
+            progress: Array.isArray(created[0].progress) ? created[0].progress : [],
+            createdAt: created[0].created_at
+          });
+          migrated++;
+        }
+      }
+    } catch (e) {}
+  }
+
+  if (migrated > 0) {
+    saveTodosToLocal();
+    renderTodos();
+    showToast(`已同步 ${migrated} 条待办到云端`, 'success');
+    // 清除旧的本地数据
+    localStorage.removeItem('wb_todos_v3');
+  }
+  hideLoading();
+}
+
+function saveTodosToLocal() {
+  localStorage.setItem('work_app_todos', JSON.stringify(todos));
+}
+
+async function addTodo() {
+  const input = document.getElementById('todo-input');
+  const deadline = document.getElementById('todo-deadline').value;
+  const text = input.value.trim();
+  if (!text) { showToast('请输入任务内容', 'error'); return; }
+
+  // 先尝试云端保存
+  if (accessToken) {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/todos`, {
+        method: 'POST',
+        headers: { ...apiHeaders(accessToken), 'Prefer': 'return=representation' },
+        body: JSON.stringify({
+          user_id: currentUser.id,
+          text: text,
+          done: false,
+          deadline: deadline || null,
+          progress: []
+        })
+      });
+      if (res.ok) {
+        const created = await res.json();
+        const todo = {
+          id: created[0].id,
+          text: created[0].text,
+          done: false,
+          deadline: created[0].deadline || null,
+          progress: [],
+          createdAt: created[0].created_at
+        };
+        todos.unshift(todo);
+        saveTodosToLocal();
+        renderTodos();
+        input.value = '';
+        document.getElementById('todo-deadline').value = '';
+        showToast('任务已添加', 'success');
+        return;
+      }
+      throw new Error(await res.text());
+    } catch (e) {
+      console.error('Cloud add todo failed:', e);
+      // 云端失败，降级为本地
+    }
+  }
+
+  // 本地保存（离线模式）
+  const todo = {
+    id: Date.now(),
+    text, done: false,
+    deadline: deadline || null,
+    createdAt: new Date().toISOString()
+  };
+  todos.unshift(todo);
+  saveTodosToLocal();
+  renderTodos();
+  input.value = '';
+  document.getElementById('todo-deadline').value = '';
+  showToast(accessToken ? '云端同步失败，已保存到本地' : '任务已添加', 'success');
+}
+
+async function toggleTodo(id) {
+  const todo = todos.find(t => t.id === id);
+  if (!todo) return;
+  
+  todo.done = !todo.done;
+  saveTodosToLocal();
+  renderTodos();
+
+  // 同步到云端
+  if (accessToken) {
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/todos?id=eq.${id}`, {
+        method: 'PATCH',
+        headers: { ...apiHeaders(accessToken), 'Prefer': 'return=minimal' },
+        body: JSON.stringify({
+          done: todo.done,
+          updated_at: new Date().toISOString()
+        })
+      });
+    } catch (e) {
+      console.error('Cloud toggle todo failed:', e);
+    }
+  }
+}
+
+async function deleteTodo(id) {
+  if (editingId === id) editingId = null;
+  todos = todos.filter(t => t.id !== id);
+  saveTodosToLocal();
+  renderTodos();
+
+  // 同步到云端
+  if (accessToken) {
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/todos?id=eq.${id}`, {
+        method: 'DELETE',
+        headers: apiHeaders(accessToken)
+      });
+      showToast('任务已删除', 'info');
+    } catch (e) {
+      console.error('Cloud delete todo failed:', e);
+      showToast('已删除（本地）', 'info');
+    }
+  } else {
+    showToast('任务已删除', 'info');
+  }
+}
+
+function isOverdue(todo) {
+  if (todo.done || !todo.deadline) return false;
+  const today = new Date().toISOString().split('T')[0];
+  return todo.deadline < today;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+          .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function fmtDate(d) {
+  if (!d) return '';
+  const dt = new Date(d);
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth()+1).padStart(2,'0');
+  const day = String(dt.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+
+function fmtDisplay(d) {
+  if (!d) return '';
+  const dt = new Date(d);
+  const m = String(dt.getMonth()+1).padStart(2,'0');
+  const day = String(dt.getDate()).padStart(2,'0');
+  return `${m}月${day}日`;
+}
+
+function todayStr() {
+  const d = new Date();
+  return fmtDate(new Date(d.getFullYear(), d.getMonth(), d.getDate()));
+}
+
+function getFilteredTodos() {
+  switch (todoFilter) {
+    case 'pending':  return todos.filter(t => !t.done && !isOverdue(t));
+    case 'done':     return todos.filter(t => t.done);
+    case 'overdue':  return todos.filter(t => isOverdue(t));
+    default:         return todos;
+  }
+}
+
+function renderTodos() {
+  const listEl = document.getElementById('todo-list');
+  const filtered = getFilteredTodos();
+  
+  if (filtered.length === 0) {
+    const emptyMsgs = {
+      all:     '还没有任务，快添加一个吧～',
+      pending: '太棒了，没有待办！',
+      done:    '暂无已完成的任务',
+      overdue: '没有逾期的任务'
+    };
+    listEl.innerHTML = `
+      <div style="text-align:center;padding:var(--space-2xl);color:var(--text-tertiary);">
+        <div style="font-size:2.5rem;margin-bottom:12px;">📋</div>
+        ${emptyMsgs[todoFilter] || emptyMsgs.all}
+      </div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(t => {
+    const ov = isOverdue(t);
+    const cls = [ov && !t.done ? 'overdue' : '', t.done ? 'done' : ''].filter(Boolean).join(' ');
+    const isEditing = editingId === t.id;
+    const progList = Array.isArray(t.progress) ? t.progress : [];
+
+    let createdTag = '';
+    if (t.createdAt) {
+      createdTag = `<span class="meta-tag">📅 创建于 ${fmtDisplay(t.createdAt)}</span>`;
+    }
+
+    let deadlineMeta = '';
+    if (isEditing) {
+      deadlineMeta = `
+        <div style="margin-top:8px;display:flex;gap:10px;align-items:center;">
+          <label style="font-size:.8125rem;color:var(--text-secondary);white-space:nowrap;font-weight:500;">截止日期：</label>
+          <input type="date" class="ddl-pick" value="${t.deadline||''}"
+            style="border:1.5px solid var(--border-light);border-radius:8px;padding:5px 12px;font-size:.8125rem;outline:none;color:var(--text-primary);background:var(--surface-0);cursor:pointer;" />
+        </div>`;
+    } else if (t.deadline) {
+      const ovClass = ov && !t.done ? 'overdue' : '';
+      const icon = ov && !t.done ? '⚠️' : '⏰';
+      const txt = ov && !t.done ? `已逾期 ${fmtDisplay(t.deadline)}` : `截止 ${fmtDisplay(t.deadline)}`;
+      deadlineMeta = `<span class="meta-tag deadline ${ovClass}">${icon} ${txt}</span>`;
+    }
+
+    let progressBadge = '';
+    if (!isEditing && progList.length > 0) {
+      progressBadge = `<span class="meta-tag progress-count">📈 ${progList.length} 条进展</span>`;
+    }
+
+    if (isEditing) {
+      const actions = `
+        <div class="todo-actions">
+          <button class="action-btn btn-save" title="保存修改" onclick="saveEdit(${t.id})" aria-label="保存">✅</button>
+          <button class="action-btn btn-cancel" title="取消编辑" onclick="cancelEdit()" aria-label="取消">✕</button>
+        </div>`;
+
+      let progressHtml = `
+        <div class="progress-section">
+          <div class="progress-header">
+            📊 进度跟踪
+            ${progList.length > 0 ? `<span class="ph-count">${progList.length} 条记录</span>` : ''}
+          </div>
+          ${progList.length > 0 ? `
+          <div class="progress-timeline">
+            ${progList.map(p => `
+              <div class="progress-item">
+                <div class="pt-line-box">
+                  <div class="pt-dot"></div>
+                  <div class="pt-vline"></div>
+                </div>
+                <div class="pt-content">
+                  <div class="pt-row">
+                    <span class="pt-text">${escHtml(p.text)}</span>
+                    <button class="pt-delete" onclick="event.stopPropagation();removeProgress(${t.id},${p.id})" title="删除此条进度">✕</button>
+                  </div>
+                  <div class="pt-date">🕐 ${fmtDisplay(p.date)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>` : `
+          <div class="progress-empty">
+            <div style="font-size:1.5rem;margin-bottom:4px;">📝</div>还没有进展记录
+          </div>`}
+          <div class="progress-add-area">
+            <input type="text" class="pg-input" placeholder="记录新进展…" maxlength="300" />
+            <input type="date" class="pg-date-input" value="${todayStr()}" />
+            <button style="padding:6px 12px;font-size:.8125rem;border-radius:8px;background:var(--color-primary);color:#fff;border:none;cursor:pointer;white-space:nowrap;" onclick="addProgress(${t.id})">+ 添加</button>
+          </div>
+        </div>`;
+
+      return `
+      <div class="todo-item ${cls}" data-id="${t.id}">
+        <input type="checkbox" ${t.done?'checked':''}
+               onchange="toggleTodo(${t.id})" aria-label="标记完成" />
+        <div class="todo-body">
+          <div class="todo-text-row">
+            <input class="todo-edit-input" type="text" value="${escHtml(t.text)}"
+                   maxlength="200"
+                   onkeydown="if(event.key==='Enter')saveEdit(${t.id});if(event.key==='Escape')cancelEdit()" />
+            ${actions}
+          </div>
+          <div class="todo-meta">${createdTag}</div>
+          ${deadlineMeta}
+          ${progressHtml}
+        </div>
+      </div>`;
+    } else {
+      const actions = `
+        <div class="todo-actions">
+          <button class="action-btn btn-edit" title="编辑任务" onclick="startEdit(${t.id})" aria-label="编辑">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+              <path d="M10.5 1.5l3 3L4.5 13.5H1.5v-3L10.5 1.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="action-btn btn-del" title="删除任务" onclick="deleteTodo(${t.id})" aria-label="删除">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+              <path d="M2 4h11M4.5 4V3a1 1 0 011-1h4a1 1 0 011 1v1m1.5 0v8a1 1 0 01-1 1H4a1 1 0 01-1-1V4h8.5z"
+                stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>`;
+
+      return `
+      <div class="todo-item ${cls}" data-id="${t.id}" style="animation-delay:${filtered.indexOf(t)*.04}s">
+        <input type="checkbox" ${t.done?'checked':''}
+               onchange="toggleTodo(${t.id})" aria-label="标记完成" />
+        <div class="todo-body">
+          <div class="todo-text-row">
+            <span class="todo-text" onclick="startEdit(${t.id})" title="点击编辑">${escHtml(t.text)}</span>
+            ${actions}
+          </div>
+          <div class="todo-meta">${createdTag}${deadlineMeta}${progressBadge}</div>
+        </div>
+      </div>`;
+    }
+  }).join('');
+}
+
+/* ── edit functions ── */
+function startEdit(id) {
+  editingId = id;
+  renderTodos();
+  setTimeout(() => {
+    const el = document.querySelector(`[data-id="${id}"] .todo-edit-input`);
+    if (el) { el.focus(); el.select(); }
+  }, 30);
+}
+
+function saveEdit(id) {
+  const item = document.querySelector(`[data-id="${id}"]`);
+  if (!item) { cancelEdit(); return; }
+  const textEl = item.querySelector('.todo-edit-input');
+  if (!textEl) { cancelEdit(); return; }
+  const newText = textEl.value.trim();
+  if (!newText) { cancelEdit(); return; }
+  const ddlEl = item.querySelector('.ddl-pick');
+  const t = todos.find(t => t.id === id);
+  if (t) {
+    t.text = newText;
+    t.deadline = (ddlEl && ddlEl.value) ? fmtDate(ddlEl.value) : '';
+    saveTodosToLocal();
+    // sync to cloud
+    if (accessToken) {
+      fetch(`${SUPABASE_URL}/rest/v1/todos?id=eq.${id}`, {
+        method: 'PATCH',
+        headers: { ...apiHeaders(accessToken), 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ text: newText, deadline: t.deadline || null, updated_at: new Date().toISOString() })
+      }).catch(e => console.error('Cloud save edit failed:', e));
+    }
+  }
+  editingId = null;
+  renderTodos();
+}
+
+function cancelEdit() { editingId = null; renderTodos(); }
+
+/* ── progress tracking ── */
+function addProgress(taskId) {
+  const container = document.querySelector(`[data-id="${taskId}"]`);
+  if (!container) return;
+  const pgInput = container.querySelector('.pg-input');
+  const pgDateInput = container.querySelector('.pg-date-input');
+  const text = pgInput ? pgInput.value.trim() : '';
+  if (!text) {
+    if (pgInput) pgInput.focus();
+    return;
+  }
+  const t = todos.find(t => t.id === taskId);
+  if (!t) return;
+  if (!Array.isArray(t.progress)) t.progress = [];
+  const dateVal = (pgDateInput && pgDateInput.value) ? fmtDate(pgDateInput.value) : todayStr();
+  t.progress.unshift({ id: Date.now(), text: text, date: dateVal });
+  saveTodosToLocal();
+  // sync to cloud
+  if (accessToken) {
+    fetch(`${SUPABASE_URL}/rest/v1/todos?id=eq.${taskId}`, {
+      method: 'PATCH',
+      headers: { ...apiHeaders(accessToken), 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ progress: JSON.parse(JSON.stringify(t.progress)), updated_at: new Date().toISOString() })
+    }).catch(e => console.error('Cloud sync progress failed:', e));
+  }
+  renderTodos();
+  setTimeout(() => {
+    const newInput = document.querySelector(`[data-id="${taskId}"] .pg-input`);
+    if (newInput) newInput.focus();
+  }, 30);
+}
+
+function removeProgress(taskId, progId) {
+  const t = todos.find(t => t.id === taskId);
+  if (!t || !Array.isArray(t.progress)) return;
+  t.progress = t.progress.filter(p => p.id !== progId);
+  saveTodosToLocal();
+  // sync to cloud
+  if (accessToken) {
+    fetch(`${SUPABASE_URL}/rest/v1/todos?id=eq.${taskId}`, {
+      method: 'PATCH',
+      headers: { ...apiHeaders(accessToken), 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ progress: JSON.parse(JSON.stringify(t.progress)), updated_at: new Date().toISOString() })
+    }).catch(e => console.error('Cloud sync progress failed:', e));
+  }
+  renderTodos();
+}
+
+// ═══════════════════════════════════════════
+// Event Listeners
+// ═══════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('DOM loaded, initializing app...');
+  
+  // Initialize auth state
+  checkAuth();
+
+  // Auth toggle
+  document.getElementById('auth-toggle-link').addEventListener('click', () => {
+    isLoginMode = !isLoginMode;
+    const title = document.getElementById('auth-title');
+    const btn = document.getElementById('btn-auth');
+    const toggleText = document.getElementById('auth-toggle-text');
+    const toggleLink = document.getElementById('auth-toggle-link');
+
+    if (isLoginMode) {
+      title.textContent = '🔐 登录工作助手';
+      btn.textContent = '登录';
+      toggleText.textContent = '还没有账号？';
+      toggleLink.textContent = '立即注册';
+    } else {
+      title.textContent = '📝 注册工作助手';
+      btn.textContent = '注册';
+      toggleText.textContent = '已有账号？';
+      toggleLink.textContent = '立即登录';
+    }
+  });
+
+  // Auth button
+  document.getElementById('btn-auth').addEventListener('click', handleAuth);
+
+  // Allow Enter key to trigger auth
+  document.getElementById('auth-password').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') handleAuth();
+  });
+
+  // User center - click outside to close
+  document.addEventListener('click', (e) => {
+    const uc = document.getElementById('user-center');
+    if (uc && uc.classList.contains('open') && !uc.contains(e.target)) {
+      uc.classList.remove('open');
+    }
+  });
+
+  // Tab navigation
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.getAttribute('data-tab');
+      
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.remove('active');
+      });
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+      
+      // Refresh history view when switching to history tab
+      if (tabId === 'history') {
+        updateHistoryView();
+      }
+    });
+  });
+
+  // Add todo
+  document.getElementById('btn-add-todo').addEventListener('click', addTodo);
+  
+  document.getElementById('todo-input').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') addTodo();
+  });
+
+  // Keyboard: Enter on progress input
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target && e.target.classList.contains('pg-input')) {
+      e.preventDefault();
+      const taskItem = e.target.closest('[data-id]');
+      if (taskItem) { addProgress(parseInt(taskItem.dataset.id, 10)); }
+    }
+  });
+
+  // Filter buttons
+  document.querySelectorAll('.todo-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      todoFilter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.todo-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTodos();
+    });
+  });
+
+  // Save record
+  document.getElementById('btn-save-record').addEventListener('click', saveRecordToCloud);
+
+  // Month navigation
+  document.getElementById('btn-prev-month').addEventListener('click', () => changeMonth(-1));
+  document.getElementById('btn-next-month').addEventListener('click', () => changeMonth(1));
+
+  // Export button
+  document.getElementById('btn-export').addEventListener('click', exportData);
+
+  console.log('All event listeners attached successfully');
+});
+
+// ═══════════════════════════════════════════
+// Initialize
+// ═══════════════════════════════════════════
+setTimeout(() => {
+  const loadingEl = document.getElementById('loading');
+  if (loadingEl && !loadingEl.classList.contains('hidden')) {
+    console.warn('Loading timeout reached, forcing hide loading');
+    hideLoading();
+    showAuthScreen();
+  }
+}, 5000);
+
+console.log('Work App initialized with cloud sync');
+</script>
+<div class="modal-overlay" id="change-password-modal" onclick="if(event.target===this)closeChangePasswordModal()">
+  <div class="modal-content">
+    <div class="modal-title">🔐 修改密码</div>
+    <div class="modal-field">
+      <div class="modal-label">旧密码</div>
+      <input class="modal-input" id="modal-old-password" type="password" placeholder="请输入当前密码进行验证" maxlength="50" />
+    </div>
+    <div class="modal-field">
+      <div class="modal-label">新密码（至少6位）</div>
+      <input class="modal-input" id="modal-new-password" type="password" placeholder="请输入新密码" maxlength="50" />
+    </div>
+    <div class="modal-field">
+      <div class="modal-label">确认新密码</div>
+      <input class="modal-input" id="modal-confirm-password" type="password" placeholder="请再次输入新密码" maxlength="50" />
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn ghost" onclick="closeChangePasswordModal()">取消</button>
+      <button class="modal-btn primary" onclick="changePassword()">修改密码</button>
+    </div>
+  </div>
+</div>
+
+<!-- User Profile Modal -->
+<div class="modal-overlay" id="profile-modal" onclick="if(event.target===this)closeProfileModal()">
+  <div class="modal-content" style="min-width:380px;">
+    <div class="modal-title">👤 用户信息</div>
+    <div class="modal-field">
+      <div class="modal-label">昵称</div>
+      <input class="modal-input" id="profile-nickname" type="text" placeholder="给自己取个名字吧" maxlength="20" />
+    </div>
+    <div class="modal-field">
+      <div class="modal-label">性别</div>
+      <select class="modal-input" id="profile-gender" style="appearance:auto;cursor:pointer;">
+        <option value="">未设置</option>
+        <option value="男">男</option>
+        <option value="女">女</option>
+        <option value="其他">其他</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <div class="modal-label">出生年月</div>
+      <input class="modal-input" id="profile-birthday" type="date" />
+    </div>
+    <div class="modal-field">
+      <div class="modal-label">邮箱（账号）</div>
+      <div class="modal-value" id="profile-email" style="font-size:var(--text-sm);color:var(--text-tertiary);"></div>
+    </div>
+    <div class="modal-field">
+      <div class="modal-label">地址</div>
+      <input class="modal-input" id="profile-address" type="text" placeholder="选填，如：广东省深圳市" maxlength="100" />
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn ghost" onclick="closeProfileModal()">取消</button>
+      <button class="modal-btn primary" onclick="saveProfile()">保存</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
