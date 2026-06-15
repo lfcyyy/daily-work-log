@@ -2211,6 +2211,13 @@ async function saveRecordToCloud() {
   showLoading('正在保存...');
   
   try {
+    // 确保 token 有效（过期则自动刷新），刷新失败不影响主流程
+    try {
+      await ensureValidToken();
+    } catch (tokenErr) {
+      console.warn('ensureValidToken failed, will try save anyway:', tokenErr.message);
+    }
+    
     // Check if record exists for the selected date (same pattern as old version)
     const existUrl = '/rest/v1/work_records?select=id&date=eq.' + encodeURIComponent(dateVal);
     const existing = await apiGet(existUrl, accessToken);
@@ -2237,17 +2244,86 @@ async function saveRecordToCloud() {
     }
     
     // Reload records from cloud to refresh local cache
-    await loadRecordsFromCloud();
+    try {
+      await loadRecordsFromCloud();
+    } catch (reloadErr) {
+      console.warn('Save succeeded but reload failed:', reloadErr);
+      // 保存成功但刷新失败，只提示刷新问题
+    }
     
     const tip = document.getElementById('record-saved-tip');
     tip.style.display = 'block';
     setTimeout(() => { tip.style.display = 'none'; }, 2000);
     
     showToast('记录已保存到云端', 'success');
-  } catch (err) {
-    console.error('Exception saving record:', err);
-    showToast('保存失败，请重试', 'error');
     hideLoading();
+  } catch (err) {
+    hideLoading();
+    console.error('Exception saving record:', err);
+    
+    // 尝试看具体错误原因
+    let errMsg = '保存失败，请重试';
+    const errStr = String(err.message || err);
+    
+    // 尝试从 JSON 错误中提取 message
+    let apiMessage = '';
+    try {
+      const parsed = JSON.parse(errStr);
+      apiMessage = parsed.message || parsed.msg || '';
+    } catch(e) {}
+    
+    if (errStr.includes('401') || errStr.includes('JWT') || errStr.includes('Unauthorized')) {
+      errMsg = '登录过期，请重新登录';
+      // 尝试刷新 token 并自动重试
+      try {
+        await refreshAccessToken();
+        saveSession();
+        showToast('Token 已刷新，请再次点击保存', 'info');
+        return;
+      } catch (refreshErr) {
+        console.error('Token refresh also failed:', refreshErr);
+        errMsg = '登录已过期，请退出后重新登录';
+      }
+    } else if (errStr.includes('425') || errStr.includes('row-level security') || errStr.includes('permission')) {
+      errMsg = '无权限写入，请检查数据库安全策略';
+    } else if (errStr.includes('22P02') || errStr.includes('invalid input')) {
+      errMsg = '数据格式错误: ' + (apiMessage || errStr.substring(0, 60));
+    } else if (errStr.includes('23505') || errStr.includes('duplicate')) {
+      errMsg = '今天已有记录，请刷新页面后重试';
+    } else if (errStr.includes('42703') || errStr.includes('column')) {
+      errMsg = '数据库字段不存在: ' + (apiMessage || errStr.substring(0, 60));
+    } else if (errStr.includes('NetworkError') || errStr.includes('Failed to fetch') || errStr.includes('TypeError')) {
+      errMsg = '网络连接失败，请检查网络后重试';
+    } else if (apiMessage) {
+      // 其他 API 错误，直接显示消息
+      errMsg = '保存失败: ' + apiMessage;
+    } else {
+      // 完全未知的错误，截取前60字符
+      errMsg = '保存失败: ' + (errStr.substring(0, 60));
+    }
+    
+    showToast(errMsg, 'error');
+  }
+}
+
+// 确保 accessToken 有效，过期自动刷新
+// 注意：非 401 错误只警告不抛出，让后续 API 调用自己报错
+async function ensureValidToken() {
+  if (!accessToken || !refreshToken) return;
+  
+  try {
+    await apiGet('/auth/v1/user', accessToken);
+  } catch (e) {
+    const errStr = String(e.message || e);
+    if (errStr.includes('401') || errStr.includes('JWT') || errStr.includes('expired')) {
+      console.log('Token expired, refreshing...');
+      await refreshAccessToken();
+      saveSession();
+      console.log('Token refreshed successfully');
+    } else {
+      // 非 401 错误（网络问题等），只记录，不抛出
+      console.warn('Token validation warning (non-401):', errStr.substring(0, 100));
+    }
   }
 }
 
@@ -2489,45 +2565,39 @@ async function addTodo() {
   if (!text) { showToast('请输入任务内容', 'error'); return; }
 
   // 先尝试云端保存
-  if (accessToken) {
+  if (accessToken && currentUser) {
     try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/todos`, {
-        method: 'POST',
-        headers: { ...apiHeaders(accessToken), 'Prefer': 'return=representation' },
-        body: JSON.stringify({
-          user_id: currentUser.id,
-          text: text,
-          done: false,
-          deadline: deadline || null,
-          progress: []
-        })
-      });
-      if (res.ok) {
-        const created = await res.json();
-        const todo = {
-          id: created[0].id,
-          text: created[0].text,
-          done: false,
-          deadline: created[0].deadline || null,
-          progress: [],
-          createdAt: created[0].created_at
-        };
-        todos.unshift(todo);
-        saveTodosToLocal();
-        renderTodos();
-        input.value = '';
-        document.getElementById('todo-deadline').value = '';
-        showToast('任务已添加', 'success');
-        return;
-      }
-      throw new Error(await res.text());
+      const created = await apiPost('/rest/v1/todos', {
+        user_id: currentUser.id,
+        text: text,
+        done: false,
+        deadline: deadline || null,
+        progress: []
+      }, accessToken, { 'Prefer': 'return=representation' });
+
+      const todo = {
+        id: created[0].id,
+        text: created[0].text,
+        done: false,
+        deadline: created[0].deadline || null,
+        progress: [],
+        createdAt: created[0].created_at
+      };
+      todos.unshift(todo);
+      saveTodosToLocal();
+      renderTodos();
+      input.value = '';
+      document.getElementById('todo-deadline').value = '';
+      showToast('任务已添加（云端）', 'success');
+      return;
     } catch (e) {
       console.error('Cloud add todo failed:', e);
+      showToast('云端保存失败：' + (e.message || '未知错误').substring(0, 60), 'error');
       // 云端失败，降级为本地
     }
   }
 
-  // 本地保存（离线模式）
+  // 本地保存（离线模式或无登录态）
   const todo = {
     id: Date.now(),
     text, done: false,
@@ -2539,7 +2609,7 @@ async function addTodo() {
   renderTodos();
   input.value = '';
   document.getElementById('todo-deadline').value = '';
-  showToast(accessToken ? '云端同步失败，已保存到本地' : '任务已添加', 'success');
+  showToast(accessToken ? '云端同步失败，已保存到本地' : '任务已添加（本地）', 'success');
 }
 
 async function toggleTodo(id) {
@@ -2553,14 +2623,10 @@ async function toggleTodo(id) {
   // 同步到云端
   if (accessToken) {
     try {
-      await fetch(`${SUPABASE_URL}/rest/v1/todos?id=eq.${id}`, {
-        method: 'PATCH',
-        headers: { ...apiHeaders(accessToken), 'Prefer': 'return=minimal' },
-        body: JSON.stringify({
-          done: todo.done,
-          updated_at: new Date().toISOString()
-        })
-      });
+      await apiPatch(`/rest/v1/todos?id=eq.${id}`, {
+        done: todo.done,
+        updated_at: new Date().toISOString()
+      }, accessToken);
     } catch (e) {
       console.error('Cloud toggle todo failed:', e);
     }
@@ -2576,11 +2642,8 @@ async function deleteTodo(id) {
   // 同步到云端
   if (accessToken) {
     try {
-      await fetch(`${SUPABASE_URL}/rest/v1/todos?id=eq.${id}`, {
-        method: 'DELETE',
-        headers: apiHeaders(accessToken)
-      });
-      showToast('任务已删除', 'info');
+      await apiDelete(`/rest/v1/todos?id=eq.${id}`, accessToken);
+      showToast('任务已删除（云端）', 'info');
     } catch (e) {
       console.error('Cloud delete todo failed:', e);
       showToast('已删除（本地）', 'info');
@@ -2975,6 +3038,24 @@ setTimeout(() => {
 }, 5000);
 
 console.log('Work App initialized with cloud sync');
+
+// ═══════════════════════════════════════════
+// 全局错误捕获（方便定位保存失败原因）
+// ═══════════════════════════════════════════
+window.onerror = function(msg, src, lineno, colno, err) {
+  const detail = ['❌ 全局错误', String(msg), src ? '位置: ' + src + ':' + lineno : '', err && err.stack ? '堆栈: ' + err.stack.substring(0, 200) : ''].filter(Boolean).join('\n');
+  console.error(detail);
+  // 如果页面上有 toast 容器，显示简要错误
+  const toast = document.getElementById('toast');
+  if (toast && !toast.classList.contains('show')) {
+    showToast('运行时错误: ' + String(msg).substring(0, 40), 'error');
+  }
+};
+window.addEventListener('unhandledrejection', function(e) {
+  const reason = e.reason ? (e.reason.message || String(e.reason)) : '未知';
+  console.error('未捕获 Promise 拒绝:', reason, e.reason && e.reason.stack ? '\n' + e.reason.stack.substring(0, 300) : '');
+  showToast('操作失败: ' + reason.substring(0, 50), 'error');
+});
 </script>
 <div class="modal-overlay" id="change-password-modal" onclick="if(event.target===this)closeChangePasswordModal()">
   <div class="modal-content">
