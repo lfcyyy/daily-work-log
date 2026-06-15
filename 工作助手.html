@@ -2904,17 +2904,22 @@ async function addProgress(taskId) {
   // 先同步到云端，成功后再更新本地和界面
   if (accessToken && currentUser) {
     try {
-      await apiPatch(`/rest/v1/todos?id=eq.${taskId}`, {
+      // 确保 token 有效（过期则自动刷新）
+      await ensureValidToken();
+      const resp = await apiPatch(`/rest/v1/todos?id=eq.${taskId}`, {
         progress: t.progress,
         updated_at: new Date().toISOString()
       }, accessToken);
-      // 云端同步成功，保存到本地
+      console.log('[addProgress] 云端同步成功:', resp);
       saveTodosToLocal();
     } catch (e) {
-      console.error('Cloud sync progress failed:', e);
-      // 云端失败仍然保存到本地（离线模式），但提示用户
+      console.error('[addProgress] 云端同步失败 — 错误详情:', {
+        message: e.message || String(e),
+        status: e.status,
+        stack: e.stack
+      });
       saveTodosToLocal();
-      showToast('进度已保存到本地（云端同步失败）', 'error');
+      showToast('进度已保存到本地（云端同步失败: ' + (e.message || '未知错误').substring(0, 40) + '）', 'error');
     }
   } else {
     // 未登录，只保存本地
@@ -2936,13 +2941,20 @@ async function removeProgress(taskId, progId) {
   // 先同步到云端，成功后再更新本地和界面
   if (accessToken && currentUser) {
     try {
-      await apiPatch(`/rest/v1/todos?id=eq.${taskId}`, {
+      // 确保 token 有效（过期则自动刷新）
+      await ensureValidToken();
+      const resp = await apiPatch(`/rest/v1/todos?id=eq.${taskId}`, {
         progress: t.progress,
         updated_at: new Date().toISOString()
       }, accessToken);
+      console.log('[removeProgress] 云端同步成功:', resp);
       saveTodosToLocal();
     } catch (e) {
-      console.error('Cloud sync progress failed:', e);
+      console.error('[removeProgress] 云端同步失败 — 错误详情:', {
+        message: e.message || String(e),
+        status: e.status,
+        stack: e.stack
+      });
       saveTodosToLocal();
       showToast('云端同步失败', 'error');
     }
