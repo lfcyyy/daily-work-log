@@ -1287,7 +1287,8 @@ body {
 
 @media (max-width: 600px) {
   .progress-add-area { flex-wrap: wrap; }
-  .progress-add-area .pg-date-input { width: 100%; }
+  .progress-add-area > div { flex-wrap: wrap; }
+  .progress-add-area .pg-date-input { flex: 1; min-width: 0; }
   .progress-timeline { max-height: 180px; }
 }
 
@@ -2780,9 +2781,11 @@ function renderTodos() {
           </div>`}
           <div class="progress-add-area">
             <input type="text" class="pg-input" placeholder="记录新进展…" maxlength="300" />
-            <input type="date" class="pg-date-input" value="${todayStr()}" />
-            <button style="padding:6px 12px;font-size:.8125rem;border-radius:8px;background:var(--color-primary);color:#fff;border:none;cursor:pointer;white-space:nowrap;" onclick="addProgress(${t.id})">+ 添加</button>
-            <button style="padding:6px 18px;font-size:.8125rem;border-radius:8px;background:#10b981;color:#fff;border:none;cursor:pointer;white-space:nowrap;margin-left:auto;" onclick="saveEdit(${t.id})">✓ 确认</button>
+            <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
+              <input type="date" class="pg-date-input" value="${todayStr()}" />
+              <button style="padding:6px 12px;font-size:.8125rem;border-radius:8px;background:var(--color-primary);color:#fff;border:none;cursor:pointer;white-space:nowrap;" onclick="addProgress(${t.id})">+ 添加</button>
+              <button style="padding:6px 18px;font-size:.8125rem;border-radius:8px;background:#10b981;color:#fff;border:none;cursor:pointer;white-space:nowrap;" onclick="saveEdit(${t.id})">✓ 确认</button>
+            </div>
           </div>
         </div>`;
 
