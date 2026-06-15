@@ -1,0 +1,10 @@
+# WorkBuddy workspace data
+.workbuddy/
+
+# Temp files
+__temp_*.js
+*__temp_*
+
+# OS files
+Thumbs.db
+.DS_Store
