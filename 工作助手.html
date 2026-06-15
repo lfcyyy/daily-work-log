@@ -2847,7 +2847,7 @@ function startEdit(id) {
   }, 30);
 }
 
-function saveEdit(id) {
+async function saveEdit(id) {
   const item = document.querySelector(`[data-id="${id}"]`);
   if (!item) { cancelEdit(); return; }
   const textEl = item.querySelector('.todo-edit-input');
@@ -2859,14 +2859,23 @@ function saveEdit(id) {
   if (t) {
     t.text = newText;
     t.deadline = (ddlEl && ddlEl.value) ? fmtDate(ddlEl.value) : '';
-    saveTodosToLocal();
-    // sync to cloud
+
+    // 先同步云端
     if (accessToken) {
-      fetch(`${SUPABASE_URL}/rest/v1/todos?id=eq.${id}`, {
-        method: 'PATCH',
-        headers: { ...apiHeaders(accessToken), 'Prefer': 'return=minimal' },
-        body: JSON.stringify({ text: newText, deadline: t.deadline || null, updated_at: new Date().toISOString() })
-      }).catch(e => console.error('Cloud save edit failed:', e));
+      try {
+        await apiPatch(`/rest/v1/todos?id=eq.${id}`, {
+          text: newText,
+          deadline: t.deadline || null,
+          updated_at: new Date().toISOString()
+        }, accessToken);
+        saveTodosToLocal();
+      } catch (e) {
+        console.error('Cloud save edit failed:', e);
+        saveTodosToLocal();
+        showToast('已保存到本地（云端同步失败）', 'error');
+      }
+    } else {
+      saveTodosToLocal();
     }
   }
   editingId = null;
@@ -2876,7 +2885,7 @@ function saveEdit(id) {
 function cancelEdit() { editingId = null; renderTodos(); }
 
 /* ── progress tracking ── */
-function addProgress(taskId) {
+async function addProgress(taskId) {
   const container = document.querySelector(`[data-id="${taskId}"]`);
   if (!container) return;
   const pgInput = container.querySelector('.pg-input');
@@ -2891,14 +2900,27 @@ function addProgress(taskId) {
   if (!Array.isArray(t.progress)) t.progress = [];
   const dateVal = (pgDateInput && pgDateInput.value) ? fmtDate(pgDateInput.value) : todayStr();
   t.progress.unshift({ id: Date.now(), text: text, date: dateVal });
-  saveTodosToLocal();
-  // sync to cloud (use apiPatch, handle empty response)
-  if (accessToken) {
-    apiPatch(`/rest/v1/todos?id=eq.${taskId}`, {
-      progress: t.progress,
-      updated_at: new Date().toISOString()
-    }, accessToken).catch(e => console.error('Cloud sync progress failed:', e));
+
+  // 先同步到云端，成功后再更新本地和界面
+  if (accessToken && currentUser) {
+    try {
+      await apiPatch(`/rest/v1/todos?id=eq.${taskId}`, {
+        progress: t.progress,
+        updated_at: new Date().toISOString()
+      }, accessToken);
+      // 云端同步成功，保存到本地
+      saveTodosToLocal();
+    } catch (e) {
+      console.error('Cloud sync progress failed:', e);
+      // 云端失败仍然保存到本地（离线模式），但提示用户
+      saveTodosToLocal();
+      showToast('进度已保存到本地（云端同步失败）', 'error');
+    }
+  } else {
+    // 未登录，只保存本地
+    saveTodosToLocal();
   }
+
   renderTodos();
   setTimeout(() => {
     const newInput = document.querySelector(`[data-id="${taskId}"] .pg-input`);
@@ -2906,18 +2928,28 @@ function addProgress(taskId) {
   }, 30);
 }
 
-function removeProgress(taskId, progId) {
+async function removeProgress(taskId, progId) {
   const t = todos.find(t => t.id === taskId);
   if (!t || !Array.isArray(t.progress)) return;
   t.progress = t.progress.filter(p => p.id !== progId);
-  saveTodosToLocal();
-  // sync to cloud (use apiPatch, handle empty response)
-  if (accessToken) {
-    apiPatch(`/rest/v1/todos?id=eq.${taskId}`, {
-      progress: t.progress,
-      updated_at: new Date().toISOString()
-    }, accessToken).catch(e => console.error('Cloud sync progress failed:', e));
+
+  // 先同步到云端，成功后再更新本地和界面
+  if (accessToken && currentUser) {
+    try {
+      await apiPatch(`/rest/v1/todos?id=eq.${taskId}`, {
+        progress: t.progress,
+        updated_at: new Date().toISOString()
+      }, accessToken);
+      saveTodosToLocal();
+    } catch (e) {
+      console.error('Cloud sync progress failed:', e);
+      saveTodosToLocal();
+      showToast('云端同步失败', 'error');
+    }
+  } else {
+    saveTodosToLocal();
   }
+
   renderTodos();
 }
 
