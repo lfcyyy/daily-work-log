@@ -2749,11 +2749,7 @@ function renderTodos() {
     }
 
     if (isEditing) {
-      const actions = `
-        <div class="todo-actions">
-          <button class="action-btn btn-save" title="保存修改" onclick="saveEdit(${t.id})" aria-label="保存">✅</button>
-          <button class="action-btn btn-cancel" title="取消编辑" onclick="cancelEdit()" aria-label="取消">✕</button>
-        </div>`;
+      // 编辑模式：无顶部按钮，底部统一确认
 
       let progressHtml = `
         <div class="progress-section">
@@ -2786,6 +2782,7 @@ function renderTodos() {
             <input type="text" class="pg-input" placeholder="记录新进展…" maxlength="300" />
             <input type="date" class="pg-date-input" value="${todayStr()}" />
             <button style="padding:6px 12px;font-size:.8125rem;border-radius:8px;background:var(--color-primary);color:#fff;border:none;cursor:pointer;white-space:nowrap;" onclick="addProgress(${t.id})">+ 添加</button>
+            <button style="padding:6px 18px;font-size:.8125rem;border-radius:8px;background:#10b981;color:#fff;border:none;cursor:pointer;white-space:nowrap;margin-left:auto;" onclick="saveEdit(${t.id})">✓ 确认</button>
           </div>
         </div>`;
 
@@ -2798,7 +2795,6 @@ function renderTodos() {
             <input class="todo-edit-input" type="text" value="${escHtml(t.text)}"
                    maxlength="200"
                    onkeydown="if(event.key==='Enter')saveEdit(${t.id});if(event.key==='Escape')cancelEdit()" />
-            ${actions}
           </div>
           <div class="todo-meta">${createdTag}</div>
           ${deadlineMeta}
