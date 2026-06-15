@@ -2846,6 +2846,17 @@ function startEdit(id) {
 async function saveEdit(id) {
   const item = document.querySelector(`[data-id="${id}"]`);
   if (!item) { cancelEdit(); return; }
+
+  // 如果进度输入框有内容，先保存进度
+  const pgInput = item.querySelector('.pg-input');
+  if (pgInput && pgInput.value.trim()) {
+    await addProgress(id);
+    // addProgress 内部已处理云端同步，直接退出编辑模式即可
+    editingId = null;
+    renderTodos();
+    return;
+  }
+
   const textEl = item.querySelector('.todo-edit-input');
   if (!textEl) { cancelEdit(); return; }
   const newText = textEl.value.trim();
