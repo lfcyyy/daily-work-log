@@ -1287,7 +1287,7 @@ body {
 
 @media (max-width: 600px) {
   .progress-add-area { flex-wrap: wrap; }
-  .progress-add-area > div { flex-wrap: wrap; }
+  .progress-add-area .pg-input { flex: 1 1 100%; min-width: 0; }
   .progress-add-area .pg-date-input { flex: 1; min-width: 0; }
   .progress-timeline { max-height: 180px; }
 }
@@ -2781,11 +2781,8 @@ function renderTodos() {
           </div>`}
           <div class="progress-add-area">
             <input type="text" class="pg-input" placeholder="记录新进展…" maxlength="300" />
-            <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
-              <input type="date" class="pg-date-input" value="${todayStr()}" />
-              <button style="padding:6px 12px;font-size:.8125rem;border-radius:8px;background:var(--color-primary);color:#fff;border:none;cursor:pointer;white-space:nowrap;" onclick="addProgress(${t.id})">+ 添加</button>
-              <button style="padding:6px 18px;font-size:.8125rem;border-radius:8px;background:#10b981;color:#fff;border:none;cursor:pointer;white-space:nowrap;" onclick="saveEdit(${t.id})">✓ 确认</button>
-            </div>
+            <input type="date" class="pg-date-input" value="${todayStr()}" style="flex-shrink:0;" />
+            <button style="padding:6px 18px;font-size:.8125rem;border-radius:8px;background:#10b981;color:#fff;border:none;cursor:pointer;white-space:nowrap;flex-shrink:0;" onclick="saveEdit(${t.id})">✓ 确认</button>
           </div>
         </div>`;
 
@@ -2850,44 +2847,44 @@ async function saveEdit(id) {
   const item = document.querySelector(`[data-id="${id}"]`);
   if (!item) { cancelEdit(); return; }
 
-  // 如果进度输入框有内容，先保存进度
+  // ① 先保存进度（进度输入框有内容时）
   const pgInput = item.querySelector('.pg-input');
   if (pgInput && pgInput.value.trim()) {
     await addProgress(id);
-    // addProgress 内部已处理云端同步，直接退出编辑模式即可
-    editingId = null;
-    renderTodos();
-    return;
+    pgInput.value = ''; // 清空进度输入框，以便后续可能继续添加
   }
 
+  // ② 再保存任务标题和截止日期
   const textEl = item.querySelector('.todo-edit-input');
-  if (!textEl) { cancelEdit(); return; }
-  const newText = textEl.value.trim();
-  if (!newText) { cancelEdit(); return; }
   const ddlEl = item.querySelector('.ddl-pick');
   const t = todos.find(t => t.id === id);
-  if (t) {
-    t.text = newText;
-    t.deadline = (ddlEl && ddlEl.value) ? fmtDate(ddlEl.value) : '';
 
-    // 先同步云端
-    if (accessToken) {
-      try {
-        await apiPatch(`/rest/v1/todos?id=eq.${id}`, {
-          text: newText,
-          deadline: t.deadline || null,
-          updated_at: new Date().toISOString()
-        }, accessToken);
+  if (textEl && t) {
+    const newText = textEl.value.trim();
+    if (newText) {
+      t.text = newText;
+      t.deadline = (ddlEl && ddlEl.value) ? fmtDate(ddlEl.value) : '';
+
+      if (accessToken) {
+        try {
+          await ensureValidToken();
+          await apiPatch(`/rest/v1/todos?id=eq.${id}`, {
+            text: newText,
+            deadline: t.deadline || null,
+            updated_at: new Date().toISOString()
+          }, accessToken);
+          saveTodosToLocal();
+        } catch (e) {
+          console.error('[saveEdit] 云端同步失败:', e.message);
+          saveTodosToLocal();
+          showToast('已保存到本地（云端同步失败: ' + (e.message||'').substring(0,30) + '）', 'error');
+        }
+      } else {
         saveTodosToLocal();
-      } catch (e) {
-        console.error('Cloud save edit failed:', e);
-        saveTodosToLocal();
-        showToast('已保存到本地（云端同步失败）', 'error');
       }
-    } else {
-      saveTodosToLocal();
     }
   }
+
   editingId = null;
   renderTodos();
 }
