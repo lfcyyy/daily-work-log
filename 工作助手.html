@@ -2258,7 +2258,7 @@ async function saveRecordToCloud() {
     tip.style.display = 'block';
     setTimeout(() => { tip.style.display = 'none'; }, 2000);
     
-    showToast('记录已保存到云端', 'success');
+    // 保存成功不弹 toast，避免频繁打扰；只在错误时提示
     hideLoading();
   } catch (err) {
     hideLoading();
@@ -2591,7 +2591,7 @@ async function addTodo() {
       renderTodos();
       input.value = '';
       document.getElementById('todo-deadline').value = '';
-      showToast('任务已添加（云端）', 'success');
+      // 不弹 toast，避免频繁打扰
       return;
     } catch (e) {
       console.error('Cloud add todo failed:', e);
@@ -2612,7 +2612,7 @@ async function addTodo() {
   renderTodos();
   input.value = '';
   document.getElementById('todo-deadline').value = '';
-  showToast(accessToken ? '云端同步失败，已保存到本地' : '任务已添加（本地）', 'success');
+  // 不弹 toast，避免频繁打扰
 }
 
 async function toggleTodo(id) {
@@ -2892,13 +2892,12 @@ function addProgress(taskId) {
   const dateVal = (pgDateInput && pgDateInput.value) ? fmtDate(pgDateInput.value) : todayStr();
   t.progress.unshift({ id: Date.now(), text: text, date: dateVal });
   saveTodosToLocal();
-  // sync to cloud
+  // sync to cloud (use apiPatch, handle empty response)
   if (accessToken) {
-    fetch(`${SUPABASE_URL}/rest/v1/todos?id=eq.${taskId}`, {
-      method: 'PATCH',
-      headers: { ...apiHeaders(accessToken), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ progress: JSON.parse(JSON.stringify(t.progress)), updated_at: new Date().toISOString() })
-    }).catch(e => console.error('Cloud sync progress failed:', e));
+    apiPatch(`/rest/v1/todos?id=eq.${taskId}`, {
+      progress: t.progress,
+      updated_at: new Date().toISOString()
+    }, accessToken).catch(e => console.error('Cloud sync progress failed:', e));
   }
   renderTodos();
   setTimeout(() => {
@@ -2912,13 +2911,12 @@ function removeProgress(taskId, progId) {
   if (!t || !Array.isArray(t.progress)) return;
   t.progress = t.progress.filter(p => p.id !== progId);
   saveTodosToLocal();
-  // sync to cloud
+  // sync to cloud (use apiPatch, handle empty response)
   if (accessToken) {
-    fetch(`${SUPABASE_URL}/rest/v1/todos?id=eq.${taskId}`, {
-      method: 'PATCH',
-      headers: { ...apiHeaders(accessToken), 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ progress: JSON.parse(JSON.stringify(t.progress)), updated_at: new Date().toISOString() })
-    }).catch(e => console.error('Cloud sync progress failed:', e));
+    apiPatch(`/rest/v1/todos?id=eq.${taskId}`, {
+      progress: t.progress,
+      updated_at: new Date().toISOString()
+    }, accessToken).catch(e => console.error('Cloud sync progress failed:', e));
   }
   renderTodos();
 }
