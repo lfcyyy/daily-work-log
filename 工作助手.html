@@ -1651,7 +1651,8 @@ function apiHeaders(auth) {
 async function apiGet(path, auth) {
   const res = await fetch(SUPABASE_URL + path, { headers: apiHeaders(auth) });
   if (!res.ok) { const e = await res.text(); throw new Error(e); }
-  return res.json();
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
 }
 
 async function apiPost(path, body, auth, upsertHeaders) {
@@ -1661,7 +1662,8 @@ async function apiPost(path, body, auth, upsertHeaders) {
     method: 'POST', headers, body: JSON.stringify(body)
   });
   if (!res.ok) { const e = await res.text(); throw new Error(e); }
-  return res.json();
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
 }
 
 async function apiPatch(path, body, auth) {
@@ -1669,7 +1671,8 @@ async function apiPatch(path, body, auth) {
     method: 'PATCH', headers: apiHeaders(auth), body: JSON.stringify(body)
   });
   if (!res.ok) { const e = await res.text(); throw new Error(e); }
-  return res.json();
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
 }
 
 async function apiDelete(path, auth) {
